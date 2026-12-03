@@ -1,0 +1,337 @@
+/* Magiczna Kraina Nauki 10.0 — Żywa Kraina
+   Warstwa wizualna: dwa profile wiekowe, interaktywne sceny,
+   dostępność ruchu i niezmieniony wydruk A4. */
+:root{
+ --magic-ink:#243064;--magic-violet:#7751e9;--magic-pink:#ff70af;
+ --magic-blue:#4cbbff;--magic-yellow:#ffd663;--magic-mint:#7de8c0;
+ --magic-shadow:0 12px 32px rgba(76,60,155,.15);
+}
+body{font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif}
+body:has(.presc-shell),.presc-shell.nova-preschool{
+ background:radial-gradient(circle at 5% 6%,#ffe4f2 0,transparent 28%),
+ radial-gradient(circle at 93% 18%,#d1f6ff 0,transparent 28%),
+ radial-gradient(circle at 60% 85%,#f7e6ff 0,transparent 35%),#f8f6ff;
+}
+.presc-shell::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+ background-image:radial-gradient(#b8a4ff 1px,transparent 1px),radial-gradient(#ffaccb 1px,transparent 1px);
+ background-position:0 0,35px 53px;background-size:105px 108px,133px 127px;opacity:.22}
+.presc-header,.presc-main,.presc-bottom-nav{position:relative}
+.presc-header{max-width:1280px;min-height:88px;padding-block:12px}
+.presc-brand{background:linear-gradient(130deg,#fff,#fff0fa)!important;border:2px solid #fff!important;
+ box-shadow:0 7px 22px #a873dd26!important;border-radius:22px!important;color:#6846c9!important;
+ transform-origin:left center;animation:magicBrandEnter .7s both}
+.presc-brand:hover{transform:rotate(-2deg) scale(1.02)}
+.presc-brand:first-letter{font-size:1.55em}
+.presc-header-actions button{background:#fff!important;border-color:#ece4ff!important}
+.presc-child{background:#fff6d8;border:2px solid #fff;border-radius:50px;padding:10px 15px;color:#6144a9!important}
+.presc-main{max-width:1250px}
+.presc-adventure-hero{
+ min-height:295px;border-radius:37px!important;
+ background:linear-gradient(115deg,#6751e8 0%,#9c60f5 44%,#ff7ac4 77%,#ffa65b 100%)!important;
+ box-shadow:0 20px 50px #764ee94a!important;border:4px solid #ffffff8a;
+}
+.presc-adventure-hero::before,.r92-banner::before,.nova-access-showcase::before{
+ content:"";position:absolute;inset:-60%;pointer-events:none;
+ background:linear-gradient(110deg,transparent 41%,#ffffff23 48%,transparent 55%);
+ transform:translateX(-70%) rotate(9deg);animation:magicShimmer 13s linear infinite;z-index:0}
+.presc-adventure-scene{opacity:.17!important;filter:blur(1px) saturate(1.5)}
+.presc-adventure-copy{position:relative;z-index:3;max-width:680px}
+.presc-adventure-copy>span{display:inline-flex;background:#ffffff25;border:1px solid #ffffff6e;
+ border-radius:999px;padding:8px 13px;color:#fff4b8!important;letter-spacing:.085em!important}
+.presc-adventure-copy h1{font-size:clamp(2rem,4.7vw,3.8rem)!important;text-shadow:0 5px 13px #4832b756}
+.presc-adventure-copy p{font-size:clamp(.95rem,1.8vw,1.12rem)!important;color:#fff!important;line-height:1.5}
+.presc-adventure-copy button{background:linear-gradient(145deg,#ffe677,#ffbe42)!important;
+ border:3px solid #fff!important;box-shadow:0 7px 0 #e8943c,0 13px 24px #4c288b3d!important;
+ transition:transform .2s,box-shadow .2s}
+.presc-adventure-copy button:hover{transform:translateY(-3px);box-shadow:0 10px 0 #e8943c,0 16px 25px #4c288b3d!important}
+.presc-adventure-fox{width:min(27vw,260px)!important;height:min(27vw,260px)!important;
+ bottom:-8px!important;right:4%!important;transform-origin:50% 85%;
+ animation:magicMascotBob 3.1s ease-in-out infinite!important;filter:drop-shadow(0 13px 14px #49318152)}
+.presc-adventure-fox img{width:100%;height:100%;object-fit:contain}
+.presc-adventure-title h2{color:#28316e!important;letter-spacing:-.03em}
+.presc-adventure-title>div>span{color:#815bd6!important}
+.presc-adventure-grid{gap:17px!important}
+.presc-adventure-tile{border:4px solid #fff!important;border-radius:30px!important;
+ box-shadow:0 12px 23px #6c63ae2b!important;overflow:hidden;isolation:isolate;
+ transition:transform .32s cubic-bezier(.2,1.8,.4,1),box-shadow .3s!important}
+.presc-adventure-tile:hover{transform:translateY(-9px) rotate(-1deg)!important;
+ box-shadow:0 19px 30px #6853ab3d!important}
+.presc-adventure-tile:active{transform:scale(.97)!important}
+.presc-adventure-tile::after,.r92-subject-card::after{
+ content:"✦";position:absolute;right:13px;top:10px;z-index:3;color:#fff;
+ font-size:1.45rem;text-shadow:0 3px 7px #44307755;animation:magicTwinkle 2.7s ease-in-out infinite}
+.presc-adventure-tile:nth-child(3n+2)::after,.r92-subject-card:nth-child(3n+2)::after{animation-delay:.9s}
+.presc-adventure-tile:nth-child(3n+3)::after,.r92-subject-card:nth-child(3n+3)::after{animation-delay:1.8s}
+.presc-adventure-tile img{transition:filter .25s;animation:magicImageDrift 6s ease-in-out infinite alternate}
+.presc-adventure-tile:nth-child(even) img{animation-delay:-2.3s}
+.presc-adventure-tile:hover img{filter:saturate(1.2) brightness(1.05)}
+.presc-adventure-info{z-index:2}
+.presc-adventure-info em,.presc-more-button,.presc-primary,.c93-action{
+ transition:transform .2s,box-shadow .2s,filter .2s}
+.presc-adventure-info em:hover,.presc-more-button:hover,.presc-primary:hover,.c93-action:hover{filter:brightness(1.06)}
+.c93-lead{background:linear-gradient(115deg,#fff5d8,#f5e8ff 55%,#e0f6ff)!important;
+ border:3px solid #fff!important;box-shadow:var(--magic-shadow)!important}
+.c93-lead-figure{display:inline-block;animation:magicMascotBob 3.5s ease-in-out infinite}
+.c93-tile{border:3px solid #fff!important;border-radius:28px!important;box-shadow:var(--magic-shadow)!important}
+.c93-tile:hover{transform:translateY(-6px) scale(1.01)!important}
+.c93-tile .c93-tile-ico{animation:magicMascotBob 3.4s ease-in-out infinite}
+.c93-tile:nth-child(2n) .c93-tile-ico{animation-delay:-1.6s}
+.c93-hero{background:linear-gradient(120deg,#744de8,#ad62ec 57%,#ff9b9f)!important;border:3px solid #fff8}
+.c93-hero-img{animation:magicWiggle 4.5s ease-in-out infinite}
+.c93-sheet,.presc-question-card{box-shadow:var(--magic-shadow)!important;border:3px solid #fff!important}
+.c93-answer,.presc-option,.c93-memory-card,.memory-card,.choice,.number-key{
+ transition:transform .18s ease,box-shadow .18s ease,background .18s ease!important;
+ touch-action:manipulation}
+.c93-answer:not(:disabled):hover,.presc-option:not(:disabled):hover,.memory-card:not(:disabled):hover,
+.choice:not(:disabled):hover,.number-key:not(:disabled):hover{transform:translateY(-3px);box-shadow:0 11px 22px #7260b73d}
+.c93-memory-card.open,.c93-memory-card.matched{animation:magicFlipOpen .36s ease both}
+.c93-memory-card.matched{box-shadow:0 0 0 4px #a9f6d2,0 9px 24px #50ba9555}
+.c93-answer.chosen,.presc-option.correct,.choice.correct{animation:magicCorrect .5s both}
+.c93-finish .big,.presc-finish-art,.game-win>span,.complete-card .celebrate-fox{
+ animation:magicWinner 1.5s ease-in-out infinite}
+.presc-feedback.success,.c93-result:not(.bad),.feedback:not(.warn):not(.error){
+ background:linear-gradient(115deg,#d9ffed,#e4faff)!important;border:2px solid #96e5c4;
+ animation:magicResultEnter .45s ease both}
+.presc-bottom-nav{background:#fffffff4!important;box-shadow:0 -10px 32px #816be72c!important;
+ border-top:3px solid #e8ddff!important;gap:clamp(0px,1.5vw,25px)!important}
+.presc-bottom-nav button{transition:transform .2s,background .2s}
+.presc-bottom-nav button:hover{transform:translateY(-3px)}
+.presc-bottom-nav .active{background:linear-gradient(120deg,#ddd0ff,#ffe1f2)!important;color:#6741ca!important}
+.presc-bottom-nav .active::before{content:"✦";position:absolute;margin-top:-14px;color:#f6a63b;animation:magicTwinkle 1.7s infinite}
+.presc-category,.game-tile,.shelf-card{border:2px solid #fff!important;box-shadow:var(--magic-shadow)!important}
+.presc-category:hover,.game-tile:hover,.shelf-card:hover{transform:translateY(-6px) rotate(-.5deg)}
+/* School-age area: a playful world rather than the former dark dashboard. */
+.r92-shell{background:radial-gradient(circle at 10% 12%,#f8e6ff,transparent 28%),
+ radial-gradient(circle at 90% 15%,#d5faff,transparent 30%),#f8f9ff!important;color:var(--magic-ink)}
+.r92-sidebar{background:linear-gradient(170deg,#6750d4 0%,#7758e2 49%,#463bb9 100%)!important;
+ box-shadow:6px 0 30px #5a4cac34!important}
+.r92-logo{height:141px!important;padding:14px 12px!important}
+.r92-logo img{display:none!important}
+.magic-brand-mark{min-height:104px;display:flex;align-items:center;gap:8px;padding:12px;
+ border:2px solid #ffffff4b;border-radius:26px;background:#ffffff19;color:white;
+ box-shadow:0 10px 20px #32216e29;backdrop-filter:blur(8px)}
+.magic-brand-fox{font-size:2.9rem;display:block;filter:drop-shadow(0 4px 3px #33216e52);
+ animation:magicWiggle 4s infinite}
+.magic-brand-mark strong{font-size:1.05rem;line-height:1.12;letter-spacing:-.025em}
+.magic-brand-mark small{display:block;color:#ffefb0;font-size:.67rem;margin-top:3px;letter-spacing:.06em}
+.r92-nav{gap:7px!important;padding:9px 12px!important}
+.r92-nav-link{color:#fff!important;border:1px solid transparent!important;min-height:51px!important;border-radius:17px!important}
+.r92-nav-link:hover{background:#ffffff22!important;transform:translateX(4px)!important}
+.r92-nav-link.selected{background:linear-gradient(120deg,#fff7fc,#f1e7ff)!important;color:#593dc0!important;
+ box-shadow:0 7px 18px #3d248c3d!important}
+.r92-nav-link.selected .r92-nav-icon{animation:magicWiggle 2.5s infinite}
+.r92-sidebar-bottom{border-radius:24px 24px 0 0}
+.r92-main{min-width:0}
+.r92-banner{height:232px!important;border-radius:0 0 34px 34px!important;
+ background:linear-gradient(105deg,#83e7ff 0%,#abe3ff 37%,#c9b8ff 67%,#ffcae5 100%)!important;
+ box-shadow:0 15px 32px #7978d42d!important;border-bottom:5px solid white;
+ isolation:isolate}
+.r92-banner::after{display:none!important}
+.r92-banner .r92-top-profile{z-index:5!important}
+.r92-top-profile button{background:#ffffffde!important;color:#433694!important;border:2px solid #fff!important;
+ box-shadow:0 9px 23px #6a61b42f!important;backdrop-filter:blur(9px)}
+.r92-top-profile small{color:#7a58d2!important}
+.r92-top-profile span:first-child{background:linear-gradient(130deg,#ffd47e,#ffb9cf)!important}
+.r92-content{max-width:1490px!important;padding:26px clamp(15px,2.6vw,43px) 40px!important}
+.r92-welcome h1{color:#2e336d!important}
+.r92-welcome p{color:#66719d!important}
+.r92-grade-pill{background:linear-gradient(120deg,#fff4cd,#ffe0ee)!important;color:#8552b3!important;
+ border:2px solid #fff!important;box-shadow:0 6px 14px #ac7ec122}
+.r92-dashboard-grid{gap:23px!important}
+.r92-subjects-grid{gap:15px!important}
+.r92-subject-card{height:240px!important;border-radius:29px!important;
+ border:4px solid #fff!important;box-shadow:0 12px 26px #6d64aa38!important;
+ transition:transform .3s cubic-bezier(.2,1.8,.4,1),box-shadow .3s!important}
+.r92-subject-card:hover{transform:translateY(-9px) rotate(-1deg)!important;box-shadow:0 20px 33px #6354a24f!important}
+.r92-subject-card:active{transform:scale(.97)!important}
+.r92-subject-card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(0deg,#27155955,transparent 45%,#ffffff20);border-radius:inherit}
+.r92-subject-card>strong{font-size:clamp(.95rem,1.3vw,1.16rem)!important;
+ text-shadow:0 3px 6px #2512527a!important}
+.r92-subject-art{border-radius:19px;margin:0 7px 6px;z-index:2}
+.r92-subject-art img{animation:magicImageDrift 6.4s ease-in-out infinite alternate}
+.r92-subject-card:nth-child(2n) img{animation-delay:-3s}
+.r92-subject-card:hover .r92-subject-art img{filter:brightness(1.06) saturate(1.2)}
+.r92-subject-cta{background:#fff!important;color:#4a3da0!important;border:0!important;
+ font-weight:1000!important;padding:9px 21px!important;box-shadow:0 5px 14px #34216845!important}
+.r92-subject-card.purple{background:linear-gradient(145deg,#a65aff,#6d46e8)!important}
+.r92-subject-card.orange{background:linear-gradient(145deg,#ffb047,#f4775a)!important}
+.r92-subject-card.blue{background:linear-gradient(145deg,#46c8fa,#5588f5)!important}
+.r92-subject-card.green{background:linear-gradient(145deg,#5cda9d,#229f95)!important}
+.r92-subject-card.brown{background:linear-gradient(145deg,#e1ac79,#9f75e4)!important}
+.r92-subject-card.aqua{background:linear-gradient(145deg,#5fe5ee,#5b97ef)!important}
+.r92-subject-card.violet{background:linear-gradient(145deg,#ee82da,#9052df)!important}
+.r92-subject-card.indigo{background:linear-gradient(145deg,#ad88ff,#6552d1)!important}
+.r92-print-banner{border:3px solid #fff!important;border-radius:29px!important;
+ background:linear-gradient(105deg,#ffe4a8,#ffe2f2 60%,#d8c6ff)!important;
+ box-shadow:var(--magic-shadow)!important;transition:transform .25s,box-shadow .25s}
+.r92-print-banner:hover{transform:translateY(-4px);box-shadow:0 17px 30px #9f82b748!important}
+.r92-print-banner>b{background:linear-gradient(120deg,#8057eb,#aa67e7)!important}
+.r92-rail-card,.r92-achievements,.panel,.game-panel,.task-card,.exam-card{
+ border:2px solid #fff!important;border-radius:25px!important;
+ background:#fffffff4!important;box-shadow:0 11px 25px #5d60aa1e!important}
+.r92-stat-list>div{background:linear-gradient(100deg,#f3efff,#effaff)!important;border-radius:13px!important}
+.r92-donut{filter:drop-shadow(0 4px 7px #83aee955)}
+.r92-achievements{background:linear-gradient(115deg,#fffefb,#fff8fc 55%,#f4efff)!important}
+.r92-achievements-row>div{animation:magicMascotBob 4s ease-in-out infinite}
+.r92-achievements-row>div:nth-child(2n){animation-delay:-2s}
+.r92-achievements-row span{background:linear-gradient(130deg,#8c5aeb,#ff81ad)!important}
+.r92-footer{background:#5444ae!important;color:#fff!important}
+.r92-mobile-nav{background:#5b4ac0!important;color:#fff!important}
+.r92-mobile-nav button.selected{background:#fff3ff!important;color:#5a44bd!important}
+.r92-shell .btn-primary,.c93-voice button{background:linear-gradient(120deg,#7752ed,#a35fe9)!important}
+.r92-shell .btn,.r92-shell .choice,.r92-shell .number-key{border-radius:19px}
+/* Animated scenery is decoration: it never captures clicks. */
+.magic-sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.magic-sky>span{position:absolute;display:block;user-select:none;filter:drop-shadow(0 5px 6px #40528c22)}
+.magic-sky .magic-cloud{font-size:clamp(2.3rem,5vw,5rem);opacity:.79;
+ animation:magicCloudCruise 12s ease-in-out infinite alternate}
+.magic-sky .magic-cloud-a{left:8%;top:3%}
+.magic-sky .magic-cloud-b{right:28%;top:14%;animation-delay:-5s;font-size:3.3rem}
+.magic-sky .magic-sun{right:12%;top:4%;font-size:4.7rem;animation:magicSunSpin 18s linear infinite}
+.magic-sky .magic-star{font-size:2rem;color:#fff5a2;animation:magicTwinkle 2.2s ease-in-out infinite}
+.magic-sky .magic-star-a{left:51%;top:14%}.magic-sky .magic-star-b{left:70%;bottom:13%;animation-delay:-1s}
+.magic-sky .magic-bubble{width:20px;height:20px;border-radius:50%;border:2px solid #ffffffb8;
+ background:radial-gradient(circle at 30% 25%,#fff,#ffffff16 66%);box-shadow:inset 0 0 7px #fff8;
+ animation:magicBubbleRise 7s ease-in-out infinite}
+.magic-sky .magic-bubble-a{left:47%;bottom:-10%;animation-delay:-2s}
+.magic-sky .magic-bubble-b{right:5%;bottom:-10%;width:28px;height:28px;animation-delay:-4s}
+.magic-sky .magic-rocket{right:25%;bottom:8%;font-size:4rem;
+ animation:magicRocket 4s ease-in-out infinite}
+.magic-sky .magic-rainbow{right:10%;bottom:-18%;font-size:8rem;opacity:.86;transform:rotate(-12deg)}
+.magic-sky .magic-friend{right:4%;bottom:-14px;font-size:7.3rem;transform-origin:50% 90%;
+ animation:magicMascotBob 3.2s ease-in-out infinite}
+.magic-sky--preschool .magic-cloud-a{left:38%;top:0}
+.magic-sky--preschool .magic-cloud-b{right:13%;top:8%;opacity:.55}
+.magic-sky--preschool .magic-sun{right:21%;top:5%;font-size:3.4rem}
+.magic-sky--preschool .magic-rainbow{right:0;bottom:-37%;opacity:.45}
+.magic-sky--preschool .magic-rocket{right:31%;bottom:9%;font-size:3.1rem}
+.magic-sky--preschool .magic-friend{display:none}
+.magic-sky--preschool .magic-star-a{left:73%;top:21%}
+.magic-sky--school .magic-rainbow{right:6%;bottom:-60%;font-size:15rem;opacity:.45}
+.magic-sky--school .magic-friend{right:12%;bottom:-10px}
+.magic-sky--school .magic-rocket{right:31%;bottom:14%;font-size:3.3rem}
+.magic-sky--school .magic-star-a{left:44%;top:50%}
+.magic-sky--access .magic-friend,.magic-sky--access .magic-rainbow{display:none}
+.magic-sky--access .magic-rocket{right:8%;bottom:25%}
+.magic-sky--access .magic-cloud-a{left:1%;top:15%}
+.magic-sky--access .magic-cloud-b{right:5%;top:2%}
+.magic-banner-copy{position:absolute;z-index:2;left:5%;top:61px;max-width:49%;pointer-events:none}
+.magic-banner-copy .magic-mini-tag{display:inline-block;background:#ffffffad;border:2px solid #fff;
+ color:#6354c4;padding:6px 12px;border-radius:50px;font-weight:1000;font-size:.77rem;letter-spacing:.08em}
+.magic-banner-copy h2{font-size:clamp(1.55rem,3vw,2.7rem)!important;color:#324077!important;
+ line-height:1.08;margin:10px 0 4px;text-shadow:0 2px 3px #ffffff90}
+.magic-banner-copy p{font-size:clamp(.78rem,1.25vw,1.06rem);font-weight:850;color:#525c9e!important}
+.magic-motion-switch{z-index:8;display:inline-flex;align-items:center;gap:7px;
+ min-height:38px;border:2px solid #ffffffd9;border-radius:50px;padding:7px 13px;
+ background:#ffffffe3;color:#6141c1;font-weight:1000;font-size:.75rem;
+ box-shadow:0 6px 16px #6849b82e;white-space:nowrap;transition:transform .2s,background .2s}
+.magic-motion-switch:hover{transform:translateY(-2px);background:#fff}
+.magic-motion-switch:focus-visible{outline:3px solid #feba54;outline-offset:3px}
+.magic-motion-switch[aria-pressed="false"]{background:#f5f2fb;color:#665c84}
+.r92-banner>.magic-motion-switch{position:absolute;left:5%;top:12px}
+.presc-header-actions>.magic-motion-switch{background:#f5eaff}
+.magic-tap-particle{position:fixed;z-index:700;pointer-events:none;font-size:19px;
+ color:#fbd047;text-shadow:0 1px 5px #8955bd70;
+ animation:magicTapBurst .65s ease-out forwards;will-change:transform,opacity}
+.magic-confetti-layer{position:fixed;inset:0;z-index:650;pointer-events:none;overflow:hidden}
+.magic-confetti-layer i{display:block;position:absolute;left:var(--x);top:var(--y);width:10px;height:16px;
+ background:var(--c);border-radius:3px;animation:magicConfetti 1.25s ease-out forwards;
+ animation-delay:var(--delay,0ms);will-change:transform,opacity}
+.nova-access{background:linear-gradient(130deg,#fef2fa,#eaf5ff)!important}
+.nova-access-showcase{background:linear-gradient(130deg,#7650e5,#a15aeb 55%,#fc88ac)!important;
+ isolation:isolate}
+.nova-access-showcase::after{display:none}
+.nova-access-showcase>.nova-logo,.nova-access-showcase>h1,.nova-access-showcase>p,
+.nova-access-showcase>.nova-access-fox,.nova-access-showcase>.nova-access-levels{position:relative;z-index:3}
+.nova-access-showcase p{color:#fff6ff!important}
+.nova-access-fox{animation:magicMascotBob 3.2s infinite}
+.nova-access-levels span{background:#ffffff2e!important;border-color:#fff8!important}
+.nova-access-profiles{background:radial-gradient(circle at 95% 15%,#def8ff,transparent 40%),#fff9fd}
+.nova-child-card{border:3px solid #fff!important;border-radius:27px!important;
+ box-shadow:var(--magic-shadow)!important;transition:transform .25s,box-shadow .25s}
+.nova-child-card:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 19px 30px #795dc343!important}
+.nova-child-card .avatar{animation:magicMascotBob 3s ease-in-out infinite}
+.nova-child-card:nth-child(2n) .avatar{animation-delay:-1.5s}
+.nova-access-actions button:first-child{background:linear-gradient(110deg,#7252e8,#c06de8)!important}
+#toast.visible{background:linear-gradient(110deg,#7147d5,#c460cd);border:2px solid #fff8;
+ box-shadow:0 15px 28px #855dc86b}
+@keyframes magicBrandEnter{from{opacity:0;transform:translateY(-10px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes magicShimmer{0%,30%{transform:translateX(-80%) rotate(9deg)}60%,100%{transform:translateX(80%) rotate(9deg)}}
+@keyframes magicMascotBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+@keyframes magicWiggle{0%,83%,100%{transform:rotate(0)}88%{transform:rotate(-8deg)}94%{transform:rotate(8deg)}}
+@keyframes magicImageDrift{from{transform:scale(1.02) translateY(3px)}to{transform:scale(1.09) translateY(-5px)}}
+@keyframes magicTwinkle{0%,100%{opacity:.6;transform:scale(.8) rotate(-10deg)}50%{opacity:1;transform:scale(1.25) rotate(12deg)}}
+@keyframes magicCloudCruise{from{transform:translateX(-15px)}to{transform:translateX(30px)}}
+@keyframes magicSunSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes magicRocket{0%,100%{transform:translateY(3px) rotate(-15deg)}50%{transform:translate(13px,-17px) rotate(-25deg)}}
+@keyframes magicBubbleRise{0%{opacity:0;transform:translateY(0) scale(.65)}20%{opacity:.9}85%{opacity:.6}100%{opacity:0;transform:translateY(-250px) scale(1.3)}}
+@keyframes magicCorrect{0%{transform:scale(.93)}50%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes magicFlipOpen{0%{transform:rotateY(-80deg) scale(.9);opacity:.5}100%{transform:rotateY(0) scale(1);opacity:1}}
+@keyframes magicWinner{0%,100%{transform:rotate(-5deg) scale(1)}50%{transform:translateY(-7px) rotate(4deg) scale(1.06)}}
+@keyframes magicResultEnter{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes magicTapBurst{from{opacity:1;transform:translate(-50%,-50%) scale(.6)}
+ to{opacity:0;transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) scale(1.5) rotate(40deg)}}
+@keyframes magicConfetti{from{opacity:1;transform:translate(0,0) rotate(0) scale(1)}
+ to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--turn)) scale(.7)}}
+@media(min-width:1000px){.r92-subjects-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1020px){.r92-subject-card{height:226px!important}}
+@media(max-width:760px){
+ .r92-banner{height:190px!important;border-radius:0 0 25px 25px!important}
+ .magic-banner-copy{top:52px;left:4%;max-width:65%}
+ .magic-banner-copy h2{font-size:1.45rem!important;margin-top:5px}
+ .magic-banner-copy p{font-size:.77rem;max-width:90%}
+ .magic-banner-copy .magic-mini-tag{font-size:.57rem;padding:4px 9px}
+ .magic-sky--school .magic-friend{right:4%;font-size:5.1rem}
+ .magic-sky--school .magic-rocket{right:23%;bottom:10%;font-size:2.2rem}
+ .magic-sky--school .magic-rainbow{font-size:7rem;bottom:-20%}
+ .magic-sky--school .magic-cloud-a{top:23%;left:25%;font-size:2.6rem}
+ .r92-banner>.magic-motion-switch{top:6px;left:4%}
+ .r92-subject-card{height:224px!important;border-radius:24px!important}
+ .r92-subject-art{margin:0 4px 5px}
+ .r92-content{padding:18px 12px 32px!important}
+ .presc-header{flex-wrap:wrap}
+ .presc-adventure-hero{min-height:275px;border-radius:27px!important}
+ .presc-adventure-copy{width:77%;padding:23px 17px}
+ .presc-adventure-copy h1{font-size:2.15rem!important}
+ .presc-adventure-copy p{font-size:.86rem!important}
+ .presc-adventure-fox{width:160px!important;height:160px!important;right:-3%!important}
+ .magic-sky--preschool .magic-rocket{font-size:2rem;right:19%;bottom:18%}
+ .magic-sky--preschool .magic-rainbow{font-size:5rem;bottom:-20%}
+ .presc-adventure-grid{gap:10px!important}
+ .presc-adventure-tile{border-radius:23px!important;border-width:3px!important}
+}
+@media(max-width:460px){
+ .presc-brand{padding:9px 11px!important}.presc-brand span{font-size:.86rem!important}
+ .presc-child{padding:8px 9px;font-size:.75rem}
+ .presc-header-actions{gap:4px}
+ .presc-header-actions .magic-motion-switch{padding:6px 9px;min-height:34px}
+ .magic-motion-label{display:none}
+ .presc-header-actions .presc-adult{font-size:.67rem;padding:8px!important}
+ .presc-header-actions .presc-exit{padding:7px!important}
+ .presc-adventure-copy h1{font-size:1.7rem!important}
+ .presc-adventure-copy{width:84%}
+ .presc-adventure-copy p{max-width:78%;font-size:.77rem!important}
+ .presc-adventure-fox{width:130px!important;height:130px!important}
+ .r92-subject-card{height:203px!important}
+ .magic-banner-copy{max-width:73%}
+ .magic-sky--school .magic-friend{right:-2%;font-size:4.4rem}
+ .r92-top-profile button{min-width:unset!important}
+ .r92-top-profile{right:6px!important}
+ .magic-motion-label{display:none}
+ .r92-grade-pill{font-size:.7rem;padding:7px!important}
+}
+/* Do not move content for children who opt out, or on reduced-motion devices. */
+.magic-motion-off *, .magic-motion-off *::before,.magic-motion-off *::after,
+.reduce-motion *, .reduce-motion *::before,.reduce-motion *::after{
+ animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+/* Printer remains clean and readable. */
+@media print{
+ .magic-sky,.magic-motion-switch,.magic-banner-copy,.magic-confetti-layer,.magic-tap-particle{display:none!important}
+ .r92-banner,.presc-header,.presc-bottom-nav{display:none!important}
+ .r92-content{padding:0!important}
+ .presc-shell,.r92-shell{background:#fff!important}
+}
