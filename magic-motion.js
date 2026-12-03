@@ -39,8 +39,8 @@
       button.setAttribute('aria-label', allowed ? 'Wyłącz animacje' : 'Włącz animacje');
       const icon = button.querySelector('.magic-motion-icon');
       const label = button.querySelector('.magic-motion-label');
-      if (icon) icon.textContent = allowed ? '✨' : '🌙';
-      if (label) label.textContent = allowed ? 'Animacje: WŁ.' : 'Animacje: WYŁ.';
+      if (icon && icon.textContent !== (allowed ? '✨' : '🌙')) icon.textContent = allowed ? '✨' : '🌙';
+      if (label && label.textContent !== (allowed ? 'Animacje: WŁ.' : 'Animacje: WYŁ.')) label.textContent = allowed ? 'Animacje: WŁ.' : 'Animacje: WYŁ.';
       const locked = reducedQuery.matches || document.body.classList.contains('reduce-motion');
       button.disabled = locked;
       button.title = locked ? 'Animacje wyłączone w ustawieniach urządzenia lub profilu dziecka' : 'Włącz lub wyłącz ruchome efekty';
