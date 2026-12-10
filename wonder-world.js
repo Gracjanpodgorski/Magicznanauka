@@ -79,6 +79,14 @@
     const banner=state.root.querySelector('.r92-banner');
     if (!banner) return;
     banner.classList.add('ww-banner');
+    const nav=state.root.querySelector('.r92-nav');
+    if(nav)nav.insertAdjacentHTML('afterbegin','<div class="ww-nav-label">MAPA PRZYGÓD <span>✦</span></div>');
+    if(!state.root.querySelector('.r92-welcome')){
+      banner.classList.add('ww-banner--compact');
+      banner.insertAdjacentHTML('afterbegin',stage('space')+
+        '<div class="ww-compact-header">✦ <strong>Akademia odkrywców</strong><small>Ucz się w swoim tempie</small></div>'+controls);
+      return;
+    }
     banner.insertAdjacentHTML('afterbegin',stage('space')+
       '<div class="ww-hero-copy"><span class="ww-eyebrow">🚀 BAZA MŁODYCH ODKRYWCÓW</span>'+
       '<h2>Twoja przygoda<br><em>zaczyna się tutaj!</em></h2>'+
@@ -89,8 +97,6 @@
       strip.innerHTML='<span class="ww-quest-pulse">✦</span><span><b>Nowe przygody każdego dnia</b><small>Wybierz przedmiot albo rozgrzej pamięć w magicznej misji.</small></span><button type="button" data-ww="games">Otwórz misję <span>→</span></button>';
       welcome.after(strip);
     }
-    const nav=state.root.querySelector('.r92-nav');
-    if(nav)nav.insertAdjacentHTML('afterbegin','<div class="ww-nav-label">MAPA PRZYGÓD <span>✦</span></div>');
     const cards=state.root.querySelectorAll('.r92-subject-card');
     cards.forEach((card,i)=>{ card.style.setProperty('--ww-i',i); card.classList.add('ww-adventure-card'); });
   }
@@ -120,6 +126,7 @@
   }
   function insertCompanion() {
     if(state.mode==='other')return;
+    if(!state.root.querySelector('.r92-welcome, .presc-adventure-hero, .nova-access-showcase'))return;
     if(state.root.querySelector('.ww-companion'))return;
     const widget=document.createElement('div');
     widget.className='ww-companion';
