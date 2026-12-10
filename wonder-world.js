@@ -16,7 +16,7 @@
     audio: read('ww11-audio','off') === 'on',
     root:null, mode:'access', audioCtx:null, lastFX:0, lastWin:0, lastRootTime:0,
     raf:false, observer:null, intersection:null, previousFocus:null, game:null,
-    timers:[], score:0, starGoal:12, round:0, inputIndex:0, sequence:[], showing:false
+    timers:[], bubbleTimer:null, score:0, starGoal:12, round:0, inputIndex:0, sequence:[], showing:false
   };
   const allowed = () => state.motion && !osMotion.matches && !document.body.classList.contains('reduce-motion');
   const icons = {
@@ -141,6 +141,8 @@
     if(!bubble)return;
     bubble.textContent=text; bubble.hidden=false;
     bubble.classList.remove('ww-bubble-in');void bubble.offsetWidth;bubble.classList.add('ww-bubble-in');
+    clearTimeout(state.bubbleTimer);
+    state.bubbleTimer=setTimeout(()=>{if(bubble.isConnected)bubble.hidden=true;},6000);
   }
   function foxTip() {
     const tips={
@@ -251,7 +253,11 @@
     const command=button.dataset.ww;
     if(!command)return;
     e.preventDefault();e.stopPropagation();
-    if(command==='sound'){state.audio=!state.audio;write('ww11-audio',state.audio?'on':'off');syncOptions();if(state.audio)tune([[440,.1],[660,.1]]);}
+    if(command==='sound'){
+      state.audio=!state.audio;write('ww11-audio',state.audio?'on':'off');
+      if(!state.audio)window.speechSynthesis?.cancel();
+      syncOptions();if(state.audio)tune([[440,.1],[660,.1]]);
+    }
     if(command==='motion'){state.motion=!state.motion;write('ww11-motion',state.motion?'on':'off');syncOptions();}
     if(command==='fox'){
       const msg=foxTip();showBubble(msg);sound(740,.09);
