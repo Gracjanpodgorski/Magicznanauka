@@ -198,6 +198,26 @@ body.ww-arcade-open{overflow:hidden}
 .r92-mobile-nav{background:#24246e!important;box-shadow:0 -8px 28px #19194d32!important}
 .r92-mobile-nav button.selected{background:#f9ddff!important;color:#5142b4!important}
 
+/* Focus mode: lessons, tests and printable work do not need a giant hero. */
+.r92-banner.ww-banner.ww-banner--compact{height:124px!important;border-radius:0 0 25px 25px!important}
+.ww-banner--compact .ww-stage{opacity:.5}
+.ww-banner--compact .ww-island,.ww-banner--compact .ww-fox,
+.ww-banner--compact .ww-airship,.ww-banner--compact .ww-moon{display:none!important}
+.ww-banner--compact .ww-controls{left:clamp(18px,3vw,34px);bottom:9px}
+.ww-compact-header{position:relative;z-index:8;padding:22px clamp(18px,3vw,34px) 0;
+ display:flex;gap:9px;align-items:center;font-size:1.55rem;color:#ffe9a1}
+.ww-compact-header strong{font-size:clamp(1.05rem,2.2vw,1.35rem);
+ color:#fff;letter-spacing:-.02em}
+.ww-compact-header small{display:inline-block;font-size:.73rem;color:#efe9ff;
+ border-left:1px solid #ffffff59;padding-left:9px}
+@media(max-width:550px){
+ .r92-banner.ww-banner.ww-banner--compact{height:108px!important}
+ .ww-compact-header{padding:42px 12px 0;font-size:1rem}
+ .ww-compact-header strong{font-size:.87rem}
+ .ww-compact-header small{display:none}
+ .ww-banner--compact .ww-controls{left:12px;bottom:7px}
+}
+
 /* Preschool: a delightful garden world with touch-first toys. */
 body:has(.presc-shell),.presc-shell.nova-preschool{
  background:radial-gradient(circle at 8% 2%,#fff0c8 0,transparent 25%),
