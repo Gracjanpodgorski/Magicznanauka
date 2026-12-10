@@ -230,19 +230,33 @@
       }
     }
   },{passive:true});
+  // Capture navigation before the core app replaces its root synchronously.
+  app.addEventListener('click',e=>{
+    const button=e.target.closest('button');
+    if(button && !button.disabled && isNav(button)){
+      if(allowed())portal(e.clientX||window.innerWidth/2,e.clientY||window.innerHeight/2);
+      sound(550,.065);
+    }
+  },true);
   app.addEventListener('click',e=>{
     const button=e.target.closest('button');
     if(!button || !app.contains(button) || button.disabled)return;
-    if(isNav(button)) {
-      if(allowed())portal(e.clientX||innerWidth/2,e.clientY||innerHeight/2);
-      sound(550,.065);
-    }
     const command=button.dataset.ww;
     if(!command)return;
     e.preventDefault();e.stopPropagation();
     if(command==='sound'){state.audio=!state.audio;write('ww11-audio',state.audio?'on':'off');syncOptions();if(state.audio)tune([[440,.1],[660,.1]]);}
     if(command==='motion'){state.motion=!state.motion;write('ww11-motion',state.motion?'on':'off');syncOptions();}
-    if(command==='fox'){const msg=foxTip();showBubble(msg);sound(740,.09);}
+    if(command==='fox'){
+      const msg=foxTip();showBubble(msg);sound(740,.09);
+      if(state.audio && window.speechSynthesis && window.SpeechSynthesisUtterance){
+        try {
+          speechSynthesis.cancel();
+          const utterance=new SpeechSynthesisUtterance(msg);
+          utterance.lang='pl-PL';utterance.rate=.95;utterance.pitch=1.14;
+          speechSynthesis.speak(utterance);
+        } catch (_) {}
+      }
+    }
     if(command==='games'){openArcade();}
   });
 
