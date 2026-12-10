@@ -1,0 +1,532 @@
+/* Magiczna Kraina Nauki 11 — Wonder World visual system.
+   Designed for existing learning content; animation uses transforms/opacity.
+   Print and reduced-motion preferences override all decorative effects. */
+:root{
+ --ww-navy:#17194f;--ww-ink:#283064;--ww-periwinkle:#7058f4;--ww-iris:#9075ff;
+ --ww-pink:#ff68a6;--ww-gold:#ffcd62;--ww-aqua:#57d9ec;--ww-mint:#8beac6;
+ --ww-shadow:0 12px 28px rgba(58,52,136,.16);
+ --ww-bounce:cubic-bezier(.2,1.5,.4,1);--ww-ease:cubic-bezier(.16,1,.3,1)
+}
+body:not([data-ww-world="other"]){background:#f8f6ff}
+body[data-ww-world] button{touch-action:manipulation}
+body[data-ww-world] button:focus-visible{outline:4px solid #ffc45b!important;outline-offset:3px;z-index:5}
+body.ww-arcade-open{overflow:hidden}
+.ww-eyebrow{display:inline-flex;align-items:center;gap:6px;max-width:100%;
+ padding:7px 12px;border:1px solid rgba(255,255,255,.55);border-radius:999px;
+ background:rgba(255,255,255,.17);color:#fff7c0;font-size:.73rem;font-weight:1000;
+ line-height:1.2;letter-spacing:.11em}
+.ww-stage{position:absolute;inset:0;pointer-events:none;overflow:hidden;isolation:isolate;z-index:1}
+.ww-stage>*{position:absolute;display:block;box-sizing:border-box}
+.ww-aura{inset:-30%;border-radius:50%;background:
+ radial-gradient(ellipse at 68% 50%,rgba(252,202,255,.43),transparent 30%),
+ radial-gradient(ellipse at 30% 74%,rgba(93,220,255,.27),transparent 40%);
+ animation:ww-aura-shift 13s ease-in-out infinite alternate}
+.ww-moon{right:11%;top:-68px;width:210px;height:210px;border-radius:50%;
+ background:radial-gradient(circle at 30% 24%,#fff5b4 0,#ffe9a1 38%,#ffb77a 76%);
+ box-shadow:0 0 0 18px #ffefd425,0 0 0 36px #ffefd415,0 0 95px #ffc77281;
+ animation:ww-float 6.5s ease-in-out infinite}
+.ww-cloud{width:160px;height:46px;background:#ffffffa8;border-radius:50px;
+ filter:drop-shadow(0 13px 10px #533ca125);animation:ww-cloud 13s ease-in-out infinite alternate}
+.ww-cloud::before,.ww-cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+.ww-cloud::before{width:72px;height:72px;left:28px;bottom:2px}
+.ww-cloud::after{width:91px;height:83px;right:13px;bottom:0}
+.ww-cloud--a{top:29%;left:44%;transform:scale(.7)}
+.ww-cloud--b{bottom:23%;right:-30px;opacity:.63;animation-delay:-5s;transform:scale(.5)}
+.ww-star{color:#fff8bb;font-size:36px;text-shadow:0 0 20px #fff5bc;
+ animation:ww-twinkle 2.4s ease-in-out infinite}
+.ww-star--a{left:58%;top:12%}.ww-star--b{right:9%;top:37%;font-size:29px;animation-delay:-.8s}
+.ww-star--c{left:36%;bottom:18%;font-size:21px;animation-delay:-1.6s}
+.ww-planet{width:40px;height:40px;border-radius:50%;
+ background:radial-gradient(circle at 30% 30%,#fff8c6,#f9aaf1 75%);
+ box-shadow:0 8px 18px #482e8a37;animation:ww-float 5s ease-in-out infinite alternate}
+.ww-planet--a{right:41%;top:15%;width:29px;height:29px}
+.ww-planet--b{right:6%;bottom:12%;width:42px;height:42px;animation-delay:-2s;background:radial-gradient(circle at 30% 30%,#d1fff7,#6ec6f1)}
+.ww-planet--b::after{content:"";position:absolute;inset:13px -15px;border:4px solid #ffffffe8;transform:rotate(-25deg);border-radius:50%}
+.ww-airship{width:108px;right:30%;top:21%;filter:drop-shadow(0 16px 14px #3a2f9b37);
+ animation:ww-rocket 6.1s ease-in-out infinite}
+.ww-airship svg{display:block;width:100%;height:auto}
+.ww-island{right:4%;bottom:-37px;width:355px;height:154px;border-radius:50% 50% 34% 34%;
+ background:linear-gradient(180deg,#c1a8ff 0,#8a67d6 58%,#503aa4);
+ border:5px solid #e1ccff88;transform:rotate(-4deg);box-shadow:0 16px 35px #27227f55;
+ animation:ww-island-drift 5.7s ease-in-out infinite;z-index:2}
+.ww-island::after{content:"";position:absolute;left:14%;right:14%;bottom:-31px;height:54px;
+ border-radius:0 0 50% 50%;background:linear-gradient(#6f52bd,#4a3294);z-index:-1;filter:blur(.2px)}
+.ww-island-grass{position:absolute;inset:-19px -5px auto;height:56px;border-radius:50%;
+ background:linear-gradient(180deg,#b7ffd9 0,#5bd3ad 55%,#35a98c 100%);
+ border:4px solid #e1fff0;box-shadow:0 8px 5px #4cc59470}
+.ww-tree{position:absolute;bottom:97%;width:13px;height:62px;background:#bf7c73;z-index:1;border-radius:6px}
+.ww-tree::before{content:"";position:absolute;width:60px;height:65px;left:-23px;bottom:28px;
+ background:radial-gradient(circle at 33% 28%,#ebffb7,#71dca6 60%,#46bfa5);
+ border:4px solid #d5ffe9;border-radius:45% 55% 40% 50%;box-shadow:0 8px 13px #349f9d55}
+.ww-tree--a{left:45px}.ww-tree--b{right:53px;transform:scale(.73);transform-origin:bottom}
+.ww-tower{position:absolute;width:65px;height:92px;left:133px;bottom:95%;border-radius:18px 18px 8px 8px;
+ background:linear-gradient(90deg,#fbd7e9,#fff4ed 47%,#dbb8e4);border:4px solid #fff4f5;box-shadow:0 10px 24px #51439d51}
+.ww-tower::before{content:"";position:absolute;left:-13px;top:-35px;width:83px;height:43px;
+ border-radius:48% 48% 6px 6px;background:linear-gradient(130deg,#ff7caa,#dd4b9b);
+ clip-path:polygon(0 100%,50% 0,100% 100%);filter:drop-shadow(0 1px 3px #50215c70)}
+.ww-tower::after{content:"";position:absolute;left:20px;bottom:0;width:18px;height:35px;
+ background:#9468d8;border:3px solid #ffe6ff;border-radius:14px 14px 0 0}
+.ww-tower b{position:absolute;left:23px;top:15px;width:15px;height:20px;border-radius:50% 50% 5px 5px;
+ background:#7be6f5;box-shadow:0 0 12px #fff}
+.ww-fox{width:163px;right:17%;bottom:6%;z-index:4;
+ animation:ww-fox-float 3.2s ease-in-out infinite;filter:drop-shadow(0 15px 13px #4d268b63)}
+.ww-fox svg{width:100%;height:auto;display:block;transform:rotate(-5deg)}
+.ww-sparkle{font-size:26px;color:#ffe9a3;text-shadow:0 0 20px #fff;animation:ww-twinkle 2.5s infinite;z-index:6}
+.ww-sparkle--a{right:29%;top:50%}.ww-sparkle--b{right:5%;bottom:30%;animation-delay:-1.2s}
+.ww-stage--garden .ww-moon{width:160px;height:160px;top:-76px;right:22%;background:radial-gradient(circle,#fff6a6,#ffe177)}
+.ww-stage--garden .ww-planet--a{display:none}
+.ww-stage--garden .ww-planet--b{right:4%;bottom:45%;background:radial-gradient(circle at 30% 30%,#fff,#fff9bd)}
+.ww-stage--garden .ww-airship{top:13%;right:36%;width:58px;opacity:.86}
+.ww-stage--garden .ww-island{right:4%;bottom:-49px;background:linear-gradient(#99dcc1,#66c197 57%,#478968)}
+.ww-stage--garden .ww-fox{right:16%;bottom:4%;width:169px}
+.ww-stage--garden .ww-cloud--a{left:47%;top:15%}
+.ww-stage--garden .ww-cloud--b{right:3%;top:29%}
+.ww-stage--welcome .ww-island{right:-75px;bottom:-37px;width:290px;transform:rotate(-12deg)}
+.ww-stage--welcome .ww-fox{right:6%;bottom:9%;width:143px}
+.ww-stage--welcome .ww-airship{right:33%;top:24%;width:63px}
+.ww-stage--welcome .ww-moon{right:-28px;top:-56px;width:135px;height:135px}
+
+/* Completely refreshed cosmic school shell. */
+.r92-shell{background:radial-gradient(ellipse at 15% 2%,#e0e1ff,transparent 30%),
+ radial-gradient(ellipse at 95% 22%,#e1faff,transparent 30%),#f7f8ff!important;
+ color:var(--ww-ink)}
+.r92-sidebar{background:linear-gradient(168deg,#151b59 0,#373276 56%,#28265f 100%)!important;
+ border-right:2px solid #ffffff24!important;box-shadow:10px 0 40px #272e8333}
+.r92-logo{margin:18px 11px 20px;background:#ffffff14;border:1px solid #ffffff32;
+ border-radius:24px;padding:12px;box-shadow:inset 0 0 18px #ffffff18}
+.r92-logo img{max-width:100%;filter:drop-shadow(0 8px 10px #13134c65)}
+.ww-nav-label{font-size:.67rem;font-weight:900;letter-spacing:.17em;padding:12px 18px 10px;
+ color:#beaefb;display:flex;justify-content:space-between}
+.ww-nav-label span{color:#ffdc91;font-size:1.1rem;animation:ww-twinkle 3s infinite}
+.r92-nav-link{border-radius:17px!important;color:#dedbff!important;
+ margin:3px 7px!important;transition:background .22s,transform .24s var(--ww-bounce)!important}
+.r92-nav-link .r92-nav-icon{background:#ffffff18!important;border:1px solid #ffffff1b!important}
+.r92-nav-link:hover{transform:translateX(6px);background:#ffffff20!important;color:#fff!important}
+.r92-nav-link.selected{background:linear-gradient(105deg,#ff87bc,#b291ff)!important;color:#242254!important;
+ box-shadow:0 9px 22px #090e504e!important}
+.r92-nav-link.selected .r92-nav-icon{background:#ffffff9a!important}
+.r92-sidebar-bottom{border-radius:26px!important;border:1px solid #ffffff26;overflow:hidden}
+.r92-banner.ww-banner{height:344px!important;border-radius:0 0 38px 38px!important;
+ background:radial-gradient(circle at 84% 29%,#855cce 0,transparent 35%),
+ linear-gradient(110deg,#25246c 0,#5145ad 52%,#ad66c8 100%)!important;
+ border-bottom:6px solid #ffffffc9!important;box-shadow:0 22px 40px #4e48b93b!important;
+ position:relative;overflow:hidden;isolation:isolate}
+.r92-banner.ww-banner::before{content:"";position:absolute;inset:0;
+ background:radial-gradient(#ffffff77 .9px,transparent 1.6px) 0 0/61px 67px,
+ radial-gradient(#ffffff75 1px,transparent 2px) 19px 31px/95px 71px;
+ opacity:.7;z-index:0;pointer-events:none}
+.r92-banner.ww-banner::after{display:none!important}
+.ww-hero-copy{position:relative;z-index:8;width:53%;padding:48px 0 20px clamp(23px,5vw,75px);
+ pointer-events:auto}
+.ww-hero-copy h2{color:#fff!important;font-size:clamp(2rem,3.8vw,3.65rem)!important;
+ line-height:1.04;letter-spacing:-.05em;margin:12px 0 10px;text-shadow:0 6px 14px #21125e44}
+.ww-hero-copy h2 em{font-style:normal;color:#fff2ae}
+.ww-hero-copy p{color:#e5e5ff!important;max-width:430px;font-size:clamp(.85rem,1.15vw,1.08rem);
+ line-height:1.4;margin:0 0 16px}
+.ww-hero-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;position:relative;z-index:9}
+.ww-action{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ border:0;border-radius:18px;min-height:45px;padding:10px 18px;font-size:.87rem;font-weight:1000;
+ line-height:1.25;white-space:normal;box-shadow:0 5px 0 #40326b2b,0 13px 25px #3122603d;
+ transition:transform .23s var(--ww-bounce),box-shadow .2s,filter .2s}
+.ww-action-main{background:linear-gradient(120deg,#ffeb8c,#ffb864)!important;color:#543879!important;
+ border:2px solid #fff9d4!important}
+.ww-action-sub{background:#ffffff30!important;color:#fff!important;border:2px solid #ffffffa6!important;
+ backdrop-filter:blur(8px)}
+.ww-action:hover{transform:translateY(-4px) scale(1.025);filter:brightness(1.04);
+ box-shadow:0 8px 0 #40326b26,0 16px 25px #31226049}
+.ww-action:active{transform:translateY(2px) scale(.97)}
+.ww-controls{display:flex;align-items:center;gap:7px;position:relative;z-index:15}
+.ww-control{background:rgba(255,255,255,.9)!important;border:2px solid #fff!important;color:#51438d!important;
+ border-radius:999px;padding:6px 11px;font-size:.68rem;font-weight:900;line-height:1.3;
+ box-shadow:0 4px 11px #33226b29;transition:transform .15s,background .15s}
+.ww-control:hover{transform:translateY(-2px);background:#fff!important}
+.ww-control:disabled{opacity:.55}
+.ww-banner>.ww-controls{position:absolute;left:clamp(24px,5vw,75px);bottom:14px}
+.r92-banner .r92-top-profile{position:absolute;top:16px;right:20px;z-index:16}
+.r92-top-profile button{background:#ffffffed!important;color:#4f408c!important;border:2px solid #fff!important;
+ box-shadow:0 10px 22px #2418603f!important;backdrop-filter:blur(12px)}
+.r92-top-profile small{color:#655caa!important}
+.r92-top-profile span:first-child{background:#ffeeb5!important}
+.r92-welcome{margin-top:5px}
+.r92-welcome h1{color:#242859!important}
+.r92-welcome p{color:#6e7397!important}
+.ww-quest-strip{display:flex;align-items:center;gap:15px;margin:16px 0 20px;padding:14px 19px;
+ border:2px solid white;border-radius:24px;background:linear-gradient(100deg,#eee7ff 0,#fff0e8 52%,#e5faff);
+ box-shadow:0 12px 28px #6569a51e}
+.ww-quest-pulse{display:grid;place-items:center;width:47px;height:47px;border-radius:17px;
+ background:#fff;box-shadow:0 4px 15px #8f6fd64b;flex-shrink:0;color:#9e75f3;font-size:1.7rem;
+ animation:ww-twinkle 2.4s infinite}
+.ww-quest-strip>span:nth-child(2){display:grid;gap:3px;flex:1}
+.ww-quest-strip b{font-size:1rem;color:#394078}
+.ww-quest-strip small{color:#747a9f;font-size:.77rem}
+.ww-quest-strip button{background:#594acf;color:#fff;border:0;border-radius:14px;padding:11px 15px;font-weight:900;
+ white-space:nowrap;box-shadow:0 7px 16px #715eda46;transition:transform .2s}
+.ww-quest-strip button:hover{transform:translateY(-3px)}
+.r92-content{max-width:1500px!important;padding-top:22px!important}
+.r92-subjects-grid{gap:17px!important}
+.r92-subject-card{border:3px solid #fff!important;border-radius:28px!important;
+ box-shadow:0 8px 0 #34326a14,0 17px 26px #6963a93d!important;
+ overflow:hidden;isolation:isolate;height:235px!important;
+ transition:transform .27s var(--ww-bounce),box-shadow .27s!important}
+.r92-subject-card:hover{transform:translateY(-9px) rotate(-1.3deg)!important;
+ box-shadow:0 13px 0 #34326a17,0 23px 34px #6963a951!important}
+.r92-subject-card:active{transform:translateY(3px) scale(.975)!important}
+.r92-subject-card::before{content:"";position:absolute;inset:0;background:
+ radial-gradient(circle at 77% 8%,#ffffff66 0,#ffffff0a 40%,transparent 65%),
+ linear-gradient(180deg,transparent 36%,#2d195537);z-index:1;pointer-events:none}
+.r92-subject-card::after{content:"✦";position:absolute;right:14px;top:14px;z-index:3;
+ color:#fff9b0;font-size:1.5rem;text-shadow:0 3px 11px #ffffffd0;animation:ww-twinkle 3.1s infinite}
+.r92-subject-card:nth-child(3n)::after{animation-delay:-1s}
+.r92-subject-card>strong{font-size:clamp(.97rem,1.4vw,1.25rem)!important;color:#fff!important;
+ position:relative;z-index:3;text-shadow:0 3px 7px #30226170!important}
+.r92-subject-art{z-index:2}
+.r92-subject-art img{animation:ww-illustration 5s ease-in-out infinite alternate}
+.r92-subject-cta{z-index:4;background:#fffffff0!important;color:#4b389f!important;
+ border-radius:999px!important;border:0!important;padding:8px 18px!important;box-shadow:0 4px 12px #2c227641!important}
+.r92-subject-card.purple{background:linear-gradient(145deg,#9e72ff,#5d4ce5)!important}
+.r92-subject-card.orange{background:linear-gradient(145deg,#ffcc6d,#f07962)!important}
+.r92-subject-card.blue{background:linear-gradient(145deg,#62cdf7,#577ef2)!important}
+.r92-subject-card.green{background:linear-gradient(145deg,#7ce8c0,#2eaeac)!important}
+.r92-subject-card.brown{background:linear-gradient(145deg,#efb888,#b581ca)!important}
+.r92-subject-card.aqua{background:linear-gradient(145deg,#6fece2,#5e9be8)!important}
+.r92-subject-card.violet{background:linear-gradient(145deg,#f49cd6,#af66df)!important}
+.r92-subject-card.indigo{background:linear-gradient(145deg,#ac98ff,#6860da)!important}
+.r92-rail-card,.r92-achievements,.panel,.game-panel,.task-card,.exam-card{border-radius:27px!important;
+ border:2px solid #fff!important;box-shadow:0 11px 28px #484ca51f!important}
+.r92-print-banner{border:3px solid #fff!important;border-radius:26px!important;
+ background:linear-gradient(105deg,#ffefb9,#fbd9ff 60%,#d5e7ff)!important}
+.r92-mobile-nav{background:#24246e!important;box-shadow:0 -8px 28px #19194d32!important}
+.r92-mobile-nav button.selected{background:#f9ddff!important;color:#5142b4!important}
+
+/* Preschool: a delightful garden world with touch-first toys. */
+body:has(.presc-shell),.presc-shell.nova-preschool{
+ background:radial-gradient(circle at 8% 2%,#fff0c8 0,transparent 25%),
+ radial-gradient(circle at 96% 14%,#d1f6ff 0,transparent 35%),#fcf8ff!important}
+.presc-shell::before{background-image:radial-gradient(#b9a2ff 1.5px,transparent 1.5px),
+ radial-gradient(#ffb7d4 1.6px,transparent 1.6px);background-size:95px 110px,140px 150px;opacity:.18}
+.presc-header{max-width:1320px;padding-block:12px}
+.presc-brand{background:#fff!important;border:3px solid #f5e5ff!important;border-radius:23px!important;
+ box-shadow:0 5px 0 #e7d0f9,0 13px 24px #8e61ac25!important;color:#6743b6!important}
+.presc-header-actions{flex-wrap:wrap;gap:6px}
+.presc-header-actions .ww-controls{gap:4px}
+.presc-main{max-width:1320px!important}
+.presc-adventure-hero.ww-preschool-hero{
+ background:linear-gradient(108deg,#6852df 0,#9c64ee 43%,#ed78ad 73%,#ffb26b 100%)!important;
+ border:5px solid #fff!important;border-radius:39px!important;
+ box-shadow:0 12px 0 #e7d8ff,0 25px 45px #875ac348!important;
+ min-height:340px!important;position:relative;overflow:hidden;isolation:isolate}
+.presc-adventure-hero.ww-preschool-hero::before{content:"";position:absolute;inset:0;z-index:0;
+ background:radial-gradient(#ffffff7d 1.3px,transparent 1.8px) 0 0/71px 83px;pointer-events:none}
+.ww-preschool-hero .presc-adventure-scene{display:none!important}
+.ww-preschool-hero .presc-adventure-fox{display:none!important}
+.ww-preschool-hero .presc-adventure-copy{position:relative;z-index:8;max-width:59%;
+ padding:30px 0 26px clamp(20px,4vw,58px);color:#fff}
+.ww-preschool-hero .presc-adventure-copy h1{font-size:clamp(2rem,4vw,3.5rem)!important;
+ line-height:1.05;letter-spacing:-.045em;text-shadow:0 5px 13px #43238d61}
+.ww-preschool-hero .presc-adventure-copy p{font-size:clamp(.9rem,1.4vw,1.1rem)!important;
+ color:#fff!important;line-height:1.48!important;max-width:550px}
+.ww-preschool-hero .presc-adventure-copy>button{margin:4px 0 12px;
+ background:#fff4c2!important;color:#6b40a4!important;border:2px solid #fff!important;
+ border-radius:15px!important;padding:10px 14px!important;font-weight:900}
+.ww-preschool-hero .ww-hero-actions{margin-top:1px}
+.presc-adventure-title>div h2{color:#2e346e}
+.presc-adventure-grid{gap:18px!important}
+.presc-adventure-tile{border:4px solid #fff!important;border-radius:31px!important;
+ box-shadow:0 8px 0 #9c79cf22,0 17px 30px #7363b633!important;overflow:hidden;
+ transition:transform .3s var(--ww-bounce),box-shadow .3s!important}
+.presc-adventure-tile:hover{transform:translateY(-9px) rotate(-1deg)!important;
+ box-shadow:0 13px 0 #9c79cf1a,0 21px 31px #7363b64c!important}
+.presc-adventure-tile:active{transform:scale(.96)!important}
+.presc-adventure-tile::after{content:"✦";position:absolute;top:12px;right:14px;
+ font-size:1.5rem;color:#fff7ab;z-index:3;animation:ww-twinkle 2.3s infinite}
+.presc-adventure-tile img{animation:ww-illustration 5.5s ease-in-out infinite alternate}
+.presc-adventure-tile:nth-child(even) img{animation-delay:-2.3s}
+.presc-adventure-info{z-index:3}
+.presc-adventure-info strong{letter-spacing:-.02em}
+.presc-bottom-nav{background:#ffffffef!important;border-top:3px solid #e6d9fc!important;
+ box-shadow:0 -9px 32px #8464bc2d!important}
+.presc-bottom-nav button{border-radius:18px;transition:transform .18s,background .18s}
+.presc-bottom-nav button:hover{transform:translateY(-4px)}
+.presc-bottom-nav button.active{background:linear-gradient(130deg,#ffe5a7,#ffdef1)!important;color:#7446bb!important}
+.c93-lead,.c93-sheet,.presc-question-card{border:3px solid #fff!important;
+ box-shadow:0 10px 30px #6b5caa22!important;border-radius:30px!important}
+.c93-answer,.c93-memory-card,.presc-option,.memory-card,.choice,.number-key{
+ transition:transform .2s var(--ww-bounce),box-shadow .2s!important}
+.c93-answer:hover:not(:disabled),.c93-memory-card:hover:not(:disabled),
+.presc-option:hover:not(:disabled),.memory-card:hover:not(:disabled),.choice:hover:not(:disabled){
+ transform:translateY(-4px)!important;box-shadow:0 9px 24px #795abc39!important}
+.c93-memory-card.open,.c93-memory-card.matched{animation:ww-card-flip .4s ease both}
+.c93-memory-card.matched,.presc-option.correct,.choice.correct{box-shadow:0 0 0 4px #81eeb9!important}
+.c93-finish,.presc-finish,.game-win{animation:ww-appear .6s var(--ww-ease) both}
+.r92-achievements-row>div,.c93-lead-figure{animation:ww-float 5s ease-in-out infinite}
+
+/* Access: inviting world selector, not a generic login. */
+.nova-access{background:radial-gradient(circle at 40% 5%,#e2f6ff,transparent 34%),#fcf8ff!important}
+.nova-access-showcase.ww-access-hero{position:relative;isolation:isolate;overflow:hidden;
+ background:linear-gradient(135deg,#31328d 0,#7950c9 52%,#e676ab)!important}
+.nova-access-showcase.ww-access-hero::before{content:"";position:absolute;inset:0;z-index:0;
+ background:radial-gradient(#ffffff77 1px,transparent 2px) 0 0/77px 71px}
+.ww-access-hero>*:not(.ww-stage){position:relative;z-index:8}
+.ww-access-hero h1{font-size:clamp(2.2rem,4vw,4.4rem)!important;line-height:1.05;
+ letter-spacing:-.05em;text-shadow:0 8px 18px #301c754a}
+.ww-access-hero p{color:#fff2fa!important;font-size:1.04rem!important}
+.ww-access-hero .nova-access-fox{display:none}
+.ww-access-hero .nova-access-levels span{background:#ffffff31!important;border:1px solid #ffffff70!important}
+.ww-access-hero .ww-stage{opacity:.86}
+.ww-access-label{padding:9px 14px;display:inline-flex;align-items:center;gap:8px;
+ margin:14px 0 3px 22px;background:#f1e7ff;border:2px solid #fff;border-radius:999px;
+ font-weight:900;font-size:.65rem;letter-spacing:.075em;color:#6d52bd;box-shadow:0 4px 15px #aa92da2d}
+.ww-access-label span{font-size:1rem}
+.ww-access-label b{color:#fff;background:#8061df;padding:3px 7px;border-radius:999px}
+.nova-child-card{border:3px solid #fff!important;border-radius:29px!important;
+ box-shadow:0 10px 0 #9d8bd21c,0 18px 28px #655cab30!important;
+ transition:transform .24s var(--ww-bounce),box-shadow .25s!important}
+.nova-child-card:hover{transform:translateY(-8px) rotate(-1deg)!important;
+ box-shadow:0 15px 0 #9d8bd218,0 23px 30px #655cab39!important}
+.nova-child-card .avatar{animation:ww-float 4s infinite}
+
+/* Fikuś companion with safe, bounded positioning. */
+.ww-companion{position:fixed;right:15px;bottom:18px;z-index:84;display:flex;flex-direction:column;
+ align-items:center;gap:2px;max-width:190px}
+body[data-ww-world="preschool"] .ww-companion{bottom:85px}
+.ww-companion-button{position:relative;display:grid;place-items:center;width:82px;height:78px;
+ background:radial-gradient(circle at 30% 12%,#fff9c8,#ffd68e)!important;
+ border:4px solid #fff!important;border-radius:33px 33px 28px 28px;
+ box-shadow:0 6px 0 #eba568,0 13px 25px #6546ab58;cursor:pointer;
+ transition:transform .22s var(--ww-bounce);animation:ww-fox-float 3.7s ease-in-out infinite}
+.ww-companion-button:hover{transform:scale(1.1) rotate(5deg)}
+.ww-companion-face{width:72px;height:72px;display:block;overflow:hidden}
+.ww-companion-face svg{width:100%;height:100%;display:block}
+.ww-companion-glow{position:absolute;right:-11px;top:-9px;color:#ffe479;
+ font-size:28px;text-shadow:0 3px 12px #b279a0;animation:ww-twinkle 2s infinite}
+.ww-companion-caption{font-size:.66rem;font-weight:900;color:#6252a2;background:#fff;
+ border-radius:999px;padding:4px 10px;box-shadow:0 3px 9px #655bc51f;white-space:nowrap}
+.ww-companion-bubble{position:absolute;bottom:105px;right:8px;width:min(260px,70vw);padding:17px 18px;
+ border:3px solid #fff;border-radius:23px 23px 6px 23px;background:#fff8d9;color:#534482;
+ font-weight:800;font-size:.9rem;line-height:1.43;box-shadow:0 15px 26px #57428c43}
+.ww-companion-bubble[hidden]{display:none}
+.ww-bubble-in{animation:ww-appear .35s var(--ww-bounce) both}
+
+/* Screen transitions, particles and reward showers are lightweight, pointer-safe. */
+.ww-portal{position:fixed;inset:0;z-index:1001;pointer-events:none;
+ background:radial-gradient(circle at var(--ox) var(--oy),#ffffff00 0,#f6e8ff90 8%,#d5b9ff00 38%);
+ animation:ww-portal-flash .72s ease-out both}
+.ww-particle-layer{position:fixed;inset:0;z-index:1005;pointer-events:none}
+.ww-particle-layer span{position:absolute;font-size:20px;text-shadow:0 0 12px #ffedb9;
+ animation:ww-particle-burst .83s ease-out both;will-change:transform,opacity}
+.ww-celebration{position:fixed;inset:0;z-index:1006;pointer-events:none;overflow:hidden}
+.ww-celebration i{position:absolute;left:var(--x);top:-24px;width:10px;height:22px;border-radius:3px;
+ background:var(--h);animation:ww-confetti calc(1.8s + var(--d)) linear both;animation-delay:var(--d)}
+.ww-reveal{opacity:0;transform:translateY(19px) scale(.97)}
+.ww-reveal.ww-visible{opacity:1;transform:none;
+ transition:opacity .55s var(--ww-ease),transform .55s var(--ww-ease)}
+.ww-reveal.ww-visible:nth-child(3n+2){transition-delay:.07s}
+.ww-reveal.ww-visible:nth-child(3n+3){transition-delay:.13s}
+
+/* Two new real minigames, available to both age ranges. */
+.ww-arcade-backdrop{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;
+ padding:max(18px,env(safe-area-inset-top)) 12px max(18px,env(safe-area-inset-bottom));
+ background:#16134abb;backdrop-filter:blur(12px);overflow-y:auto;overscroll-behavior:contain}
+.ww-arcade{position:relative;width:min(760px,100%);max-height:min(94vh,880px);overflow:auto;
+ border:4px solid #fff;border-radius:32px;padding:27px;
+ background:radial-gradient(circle at 93% -10%,#ffe6fa,transparent 37%),
+ radial-gradient(circle at -5% 30%,#d7f6ff,transparent 40%),#fbf8ff;
+ box-shadow:0 24px 80px #0e0e4c87;animation:ww-arcade-enter .45s var(--ww-ease) both}
+.ww-arcade-close{position:absolute;right:14px;top:13px;width:40px;height:40px;border-radius:15px;
+ background:#fff!important;border:2px solid #eee6ff;color:#5a478f;font-size:1.25rem;z-index:5;
+ box-shadow:0 4px 10px #6457ad29}
+.ww-arcade-head{display:flex;align-items:center;gap:16px;padding-right:32px;margin-bottom:16px}
+.ww-arcade-logo{display:grid;place-items:center;width:74px;height:74px;border-radius:24px;flex-shrink:0;
+ color:#fff0aa;background:linear-gradient(135deg,#6f65e8,#b96bd8);font-size:3.1rem;
+ box-shadow:0 7px 0 #7760b530;animation:ww-twinkle 4s infinite}
+.ww-arcade-head .ww-eyebrow{background:#e8ddff;color:#7250bd;font-size:.67rem}
+.ww-arcade-head h2{margin:6px 0 4px;color:#2d306a;font-size:clamp(1.55rem,4vw,2.4rem)}
+.ww-arcade-head p{margin:0;color:#747398;font-size:.87rem;line-height:1.4}
+.ww-arcade-games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:15px 0}
+.ww-game-choice{display:grid;justify-items:start;gap:5px;min-width:0;padding:16px;
+ background:linear-gradient(135deg,#fff1ce,#ffe4f2)!important;border:3px solid #fff!important;
+ border-radius:23px;color:#3e3478;text-align:left;box-shadow:0 6px 0 #ad94ca26,0 11px 21px #8c67bc21;
+ transition:transform .18s var(--ww-bounce),box-shadow .18s}
+.ww-game-choice:nth-child(2){background:linear-gradient(135deg,#defaff,#e4ddff)!important}
+.ww-game-choice:hover,.ww-game-choice.ww-choice-selected{transform:translateY(-4px);
+ box-shadow:0 9px 0 #ad94ca26,0 15px 24px #8c67bc2e}
+.ww-game-choice.ww-choice-selected{outline:3px solid #8c6cea;outline-offset:1px}
+.ww-game-choice>span{font-size:2rem}
+.ww-game-choice b{font-size:1.08rem;color:#3c347c}
+.ww-game-choice small{font-size:.8rem;color:#747199;line-height:1.35}
+.ww-game-choice em{font-size:.73rem;color:#7354cc;font-weight:1000;font-style:normal;margin-top:3px}
+.ww-arcade-board{min-height:120px}
+.ww-arcade-note{margin:15px 0 0;text-align:center;color:#8a86a5;font-size:.7rem;line-height:1.35}
+.ww-game-status{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+ margin:17px 0 12px;font-size:.92rem;color:#3e3977}
+.ww-game-status strong{font-size:1.1rem}
+.ww-game-status>span{padding:8px 12px;background:#fff;border:2px solid #e7e0fb;border-radius:999px}
+.ww-starfield{height:280px;position:relative;border-radius:26px;overflow:hidden;
+ background:radial-gradient(circle at 30% 30%,#7d80d8,#413586 70%,#2d285e);
+ border:4px solid #fff;box-shadow:inset 0 5px 23px #10144c68,0 10px 24px #6657b342;
+ isolation:isolate}
+.ww-starfield::before{content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(#ffffffc0 1.4px,transparent 1.7px) 2px 6px/37px 39px,
+ radial-gradient(#d9e7ffb0 1px,transparent 2px) 17px 23px/81px 66px}
+.ww-starfield-tip{position:absolute;top:12px;left:12px;right:12px;text-align:center;
+ color:#fff8c5;font-size:.83rem;font-weight:800;pointer-events:none}
+.ww-catch-star{position:absolute;transform:translate(-50%,-50%);z-index:3;
+ background:transparent!important;border:0!important;min-width:53px;min-height:53px;
+ display:grid;place-items:center;font-size:clamp(2rem,5vw,3rem);cursor:pointer;
+ filter:drop-shadow(0 3px 13px #ffe2a8);
+ animation:ww-star-dance 2.6s ease-in-out infinite;animation-delay:var(--delay,0s)}
+.ww-catch-star:hover{filter:drop-shadow(0 0 22px #fff7b2);transform:translate(-50%,-50%) scale(1.2)}
+.ww-game-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;
+ flex-wrap:wrap;margin-top:11px;font-size:.76rem;color:#7a729e}
+.ww-small-btn{border:2px solid #ded5fa;background:#fff!important;color:#6c4ac9;
+ padding:8px 12px;font-weight:900;border-radius:12px}
+.ww-victory{text-align:center;padding:27px 15px 19px;animation:ww-appear .5s var(--ww-bounce) both}
+.ww-victory>span{display:block;font-size:4rem;animation:ww-fox-float 2s ease-in-out infinite}
+.ww-victory h3{margin:12px 0 8px;color:#4a3495;font-size:1.7rem}
+.ww-victory p{max-width:490px;margin:0 auto 17px;color:#6f6b95}
+.ww-victory-actions{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap}
+.ww-victory-actions .ww-action-sub{background:#8876dc!important;color:white!important}
+.ww-echo-prompt{text-align:center;background:#fff;border:2px solid #e9dffa;
+ padding:11px 12px;color:#6350a5;border-radius:17px;font-size:.88rem;font-weight:900;min-height:44px}
+.ww-echo-pads{max-width:390px;margin:16px auto;display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.ww-echo-pad{border:5px solid #fff!important;min-height:108px;border-radius:28px;color:#fff!important;
+ box-shadow:0 7px 0 #41418037,0 13px 20px #55459939;
+ display:grid;place-items:center;align-content:center;gap:3px;
+ transition:filter .12s,transform .14s,box-shadow .15s}
+.ww-echo-pad span{font-size:2.5rem;line-height:1.2}
+.ww-echo-pad small{font-weight:900;color:#fff;font-size:.84rem;text-shadow:0 2px 4px #55468e4d}
+.ww-echo-pad:disabled{opacity:.83;cursor:default}
+.ww-echo-0{background:linear-gradient(135deg,#ff99c6,#e854a1)!important}
+.ww-echo-1{background:linear-gradient(135deg,#75ddff,#4a90ed)!important}
+.ww-echo-2{background:linear-gradient(135deg,#ffe087,#f1a34b)!important}
+.ww-echo-3{background:linear-gradient(135deg,#a4efbb,#41b89b)!important}
+.ww-echo-pad.ww-pad-lit{filter:brightness(1.22) saturate(1.2);transform:scale(1.11)!important;
+ box-shadow:0 4px 0 #41418037,0 0 0 7px #fff,0 0 34px #fff!important}
+
+/* Motion */
+@keyframes ww-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+@keyframes ww-cloud{0%{translate:-18px 0}100%{translate:33px 8px}}
+@keyframes ww-aura-shift{from{transform:rotate(0) scale(1)}to{transform:rotate(10deg) scale(1.1)}}
+@keyframes ww-twinkle{0%,100%{opacity:.6;scale:.85}50%{opacity:1;scale:1.2}}
+@keyframes ww-rocket{0%,100%{transform:translate(0,0) rotate(-14deg)}50%{transform:translate(22px,-18px) rotate(3deg)}}
+@keyframes ww-island-drift{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-11px) rotate(-2deg)}}
+@keyframes ww-fox-float{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -9px;rotate:4deg}}
+@keyframes ww-illustration{0%{transform:translateY(2px) scale(1.01)}100%{transform:translateY(-6px) scale(1.06)}}
+@keyframes ww-card-flip{0%{opacity:.5;transform:rotateY(60deg)}100%{opacity:1;transform:rotateY(0)}}
+@keyframes ww-appear{from{opacity:0;transform:translateY(22px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes ww-portal-flash{0%{opacity:0;transform:scale(.7)}25%{opacity:1}100%{opacity:0;transform:scale(1.3)}}
+@keyframes ww-particle-burst{0%{opacity:1;transform:translate(-50%,-50%) scale(.6)}
+ 100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(90deg) scale(1.6)}}
+@keyframes ww-confetti{0%{transform:translateY(-25px) rotate(0)}100%{transform:translateY(115vh) rotate(var(--r))}}
+@keyframes ww-arcade-enter{from{opacity:0;transform:translateY(22px) scale(.93)}to{opacity:1;transform:none}}
+@keyframes ww-star-dance{0%,100%{translate:0 0;rotate:-8deg}50%{translate:0 -11px;rotate:10deg}}
+
+/* Responsive: give controls room and never let scenery occlude text. */
+@media(min-width:1200px){
+ .r92-subjects-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media(max-width:1100px){
+ .ww-hero-copy{width:59%;padding-left:34px;padding-top:52px}
+ .ww-island{width:300px;right:1%}
+ .ww-fox{right:14%}
+ .ww-airship{right:25%}
+ .ww-preschool-hero .presc-adventure-copy{max-width:66%;padding-left:24px}
+}
+@media(max-width:810px){
+ .r92-banner.ww-banner{height:315px!important;border-radius:0 0 25px 25px!important}
+ .ww-hero-copy{width:69%;padding:44px 0 15px 22px}
+ .ww-hero-copy h2{font-size:clamp(1.8rem,5vw,2.6rem)!important}
+ .ww-hero-copy p{font-size:.84rem;max-width:360px}
+ .ww-stage--space .ww-island{right:-125px;bottom:-62px}
+ .ww-stage--space .ww-fox{right:3%;width:125px;bottom:5%}
+ .ww-stage--space .ww-airship{right:17%;top:27%;width:67px}
+ .ww-stage--space .ww-moon{right:4%;width:150px;height:150px}
+ .ww-banner>.ww-controls{left:22px;bottom:11px}
+ .ww-preschool-hero .presc-adventure-copy{max-width:71%}
+ .ww-stage--garden .ww-island{right:-92px;bottom:-58px}
+ .ww-stage--garden .ww-fox{right:4%;width:137px}
+ .ww-stage--garden .ww-airship{display:none}
+ .ww-quest-strip{margin:12px 0;padding:11px 13px}
+ .ww-quest-strip small{font-size:.72rem}
+ .ww-companion-button{width:65px;height:63px}
+ .ww-companion-face{width:62px;height:62px}
+ .ww-companion{right:7px;bottom:75px}
+ body[data-ww-world="preschool"] .ww-companion{bottom:80px}
+ .ww-companion-caption{font-size:.58rem}
+ .ww-arcade{padding:20px;border-radius:26px}
+}
+@media(max-width:550px){
+ .r92-banner.ww-banner{height:311px!important}
+ .ww-hero-copy{width:78%;padding:65px 0 10px 16px}
+ .ww-hero-copy h2{font-size:clamp(1.55rem,7vw,2.15rem)!important;margin:8px 0}
+ .ww-hero-copy p{font-size:.75rem;max-width:270px;line-height:1.35}
+ .ww-eyebrow{font-size:.57rem;letter-spacing:.06em;padding:6px 9px}
+ .ww-action{min-height:39px;font-size:.73rem;padding:8px 11px;gap:5px;border-radius:14px}
+ .ww-hero-actions{gap:5px}
+ .ww-stage--space .ww-moon{right:-27px;top:2px;width:90px;height:90px}
+ .ww-stage--space .ww-fox{right:-14px;width:101px;bottom:6px}
+ .ww-stage--space .ww-island{right:-167px;bottom:-75px}
+ .ww-stage--space .ww-airship{right:1%;top:34%;width:50px}
+ .ww-cloud--a{display:none}
+ .r92-banner .r92-top-profile{top:8px!important;right:6px!important}
+ .r92-top-profile button{padding:4px 7px!important;font-size:.7rem}
+ .r92-top-profile small{font-size:.57rem!important}
+ .ww-banner>.ww-controls{left:16px;bottom:9px}
+ .ww-control{font-size:.59rem;padding:6px 8px}
+ .ww-quest-strip{gap:8px}
+ .ww-quest-pulse{width:35px;height:35px;font-size:1.3rem}
+ .ww-quest-strip b{font-size:.8rem}
+ .ww-quest-strip button{padding:9px;font-size:.69rem}
+ .ww-quest-strip small{display:none}
+ .r92-subject-card{height:206px!important}
+ .ww-preschool-hero .presc-adventure-copy{max-width:90%;padding:24px 14px 30px}
+ .ww-preschool-hero .presc-adventure-copy h1{font-size:clamp(1.55rem,6.8vw,2.3rem)!important}
+ .ww-preschool-hero .presc-adventure-copy p{font-size:.79rem!important;max-width:75%;line-height:1.35!important}
+ .ww-preschool-hero .presc-adventure-copy>button{font-size:.72rem;padding:7px 9px!important}
+ .presc-adventure-hero.ww-preschool-hero{min-height:298px!important;border-radius:29px!important}
+ .ww-stage--garden .ww-island{right:-190px;bottom:-80px}
+ .ww-stage--garden .ww-fox{width:98px;right:-6px;bottom:10px}
+ .ww-stage--garden .ww-moon{right:-20px;top:-35px;width:90px;height:90px}
+ .presc-header-actions .ww-controls{width:100%;justify-content:flex-end}
+ .ww-access-hero .ww-stage{opacity:.38}
+ .ww-access-hero h1{font-size:2.2rem!important}
+ .ww-arcade{padding:16px;border:3px solid #fff}
+ .ww-arcade-head{gap:9px}
+ .ww-arcade-logo{width:48px;height:48px;font-size:2rem;border-radius:15px}
+ .ww-arcade-head h2{font-size:1.55rem}
+ .ww-arcade-games{gap:8px}
+ .ww-game-choice{padding:10px;border-radius:17px;gap:4px}
+ .ww-game-choice>span{font-size:1.55rem}
+ .ww-game-choice b{font-size:.88rem}
+ .ww-game-choice small{font-size:.69rem}
+ .ww-starfield{height:260px}
+ .ww-echo-pad{min-height:90px;border-radius:22px}
+ .ww-companion{right:4px}
+ .ww-companion-bubble{right:8px}
+}
+@media(max-width:385px){
+ .ww-hero-copy{width:83%}
+ .ww-hero-copy h2{font-size:1.55rem!important}
+ .ww-stage--space .ww-airship{display:none}
+ .ww-stage--space .ww-fox{width:77px;right:-16px}
+ .ww-hero-actions .ww-action-sub{display:none}
+ .ww-preschool-hero .presc-adventure-copy p{max-width:73%}
+ .ww-control{font-size:.54rem;padding:5px 7px}
+}
+/* Accessibility and battery: disable decoration, but keep app functional. */
+body.ww-motion-off *,body.ww-motion-off *::before,body.ww-motion-off *::after,
+body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{
+ animation:none!important;transition:none!important;scroll-behavior:auto!important}
+body.ww-motion-off .ww-reveal,body.reduce-motion .ww-reveal{opacity:1!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .ww-reveal{opacity:1!important;transform:none!important}
+}
+@media print{
+ .ww-stage,.ww-controls,.ww-companion,.ww-hero-copy,.ww-quest-strip,.ww-portal,
+ .ww-particle-layer,.ww-celebration,.ww-arcade-backdrop,.ww-access-label,.ww-hero-actions{display:none!important}
+ .r92-banner,.presc-header,.presc-bottom-nav,.r92-mobile-nav{display:none!important}
+ .r92-content{padding:0!important}
+ .r92-shell,.presc-shell{background:white!important}
+ .ww-reveal{opacity:1!important;transform:none!important}
+}
