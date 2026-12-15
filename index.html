@@ -621,7 +621,7 @@ button,input,select,textarea{font-family:inherit}button{transition:transform .18
 .c93-finish{text-align:center;padding:35px 20px}.c93-finish .big{font-size:5rem}.c93-finish h1{color:#2c327e}.c93-finish p{color:#626d8d}.c93-finish .buttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
 @media(max-width:730px){.c93-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.c93-lead{padding:14px 17px}.c93-hero{padding:18px}.c93-hero .c93-hero-img{font-size:3rem}.c93-sheet{padding:14px}.c93-answers{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.c93-answer{min-height:75px}.c93-memory-grid{gap:7px}.c93-memory-card{border-radius:13px;min-height:62px}}
 @media(max-width:450px){.c93-tile{min-height:185px;padding:12px}.c93-tile strong{font-size:1.06rem}.c93-tile .c93-tile-ico{font-size:3.3rem}.c93-home-row{grid-template-columns:1fr}.c93-answers{grid-template-columns:repeat(3,minmax(0,1fr))}.c93-levels button{min-width:90px;font-size:.8rem;padding:5px}.c93-preview{gap:6px}.c93-preview span{font-size:2.3rem}.c93-sheet-head{flex-wrap:wrap}.c93-memory-card .face{font-size:2.25rem}}
-</style><title>Magiczna Kraina Nauki 12.0 — Akademia odkrywców</title><link rel="stylesheet" href="./magic-motion.css?v=10.0"><link rel="stylesheet" href="./wonder-world.css?v=11.0"><style>@media screen{
+</style><title>Magiczna Kraina Nauki 13.0 — Akademia odkrywców</title><link rel="stylesheet" href="./magic-motion.css?v=10.0"><link rel="stylesheet" href="./wonder-world.css?v=11.0"><style>@media screen{
 body{--ink:#252d60;--accent:#5642cb;--line:#dde3f6;--soft:#f0f3ff}
 body .r92-main,body .r92-shell{background:#f4f6ff!important}
 body .r92-banner.ww-banner:not(.ww-banner--compact){height:252px!important}
@@ -693,6 +693,62 @@ body .exam-subject-emoji img{max-width:100%}
 body .exam-subject-option>span:nth-child(2){font-size:12px}
 body .r92-content .r92-subject-card:after{display:none!important}
 @media(max-width:1150px){body .r92-content .exam-subject-select{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}}
+}</style><style>@media screen{
+.junior{min-height:100dvh;background:radial-gradient(ellipse at 12% 0,#e6e5ff,transparent 36%),linear-gradient(160deg,#f7f8ff,#eff6ff);color:#212956;font-family:"Trebuchet MS",system-ui,sans-serif}
+.kidbar{position:sticky;top:0;background:#fffffff5;z-index:30;border-bottom:1px solid #e1e4f6}
+.kidbar nav,.kidhome{max-width:920px;margin:auto}
+.kidbar nav{padding:10px 18px;display:flex;align-items:center;gap:12px;min-height:68px}
+.kidbar button,.kidlink,.adultgrid button,.kidmore summary{padding:12px 18px;border:0;border-radius:16px;background:white;color:#313967;font-weight:800;font-size:17px;cursor:pointer;min-height:48px}
+.kidbar button{background:#fff1bc}
+.kidbar .kidstart{background:#4f40c1;color:white;font-size:20px;box-shadow:0 3px #312398}
+.kidbar .kidparent,.kidlink{background:#edf0fd;color:#454d78;font-size:15px}
+.kidbrand,.kidstart{margin-right:auto}
+.kidbrand{font-size:20px;font-weight:900;letter-spacing:-.6px}
+.kidbrand i{background:#5948d5;color:#ffdd67;padding:5px 10px;border-radius:14px;font-style:normal}
+.kidname{font-weight:bold;max-width:52%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.junior .kidmain{max-width:1100px!important;margin:auto;padding:20px 20px 52px!important}
+.kidmain>h1,.kidhome h1{font-size:clamp(26px,3vw,36px);margin:0 0 16px;letter-spacing:-1px;text-align:center;overflow-wrap:anywhere}
+.kidmain>p{text-align:center}
+.kidgo{width:100%;margin:0 auto 20px;border:0;border-radius:24px;padding:14px 24px;min-height:82px;display:flex;align-items:center;justify-content:center;gap:18px;background:linear-gradient(110deg,#4532bc,#7552df);color:white;box-shadow:0 5px #352199;font-size:24px;font-weight:900;text-align:left}
+.kidgo span{background:#ffe27c;color:#443098;border-radius:50%;width:48px;line-height:48px;text-align:center;flex:none;padding-left:4px}
+.kidgo b{margin-left:auto;font-size:32px}
+.kidgo small{display:block;color:#f0edff;font-size:16px;margin-top:3px;font-weight:500}
+.kidgrid,.adultgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:6px auto 26px;max-width:920px}
+.kidgrid:has(>:last-child:nth-child(2)),.kidgrid:has(>:last-child:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr));max-width:690px}
+.kidtile{--wash:#dbf0ff;--edge:#98c8ef;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:3px solid white;border-radius:28px;padding:13px 6px;background:linear-gradient(155deg,white -50%,var(--wash));box-shadow:0 5px var(--edge),0 10px 20px #2e408415;color:#202654;font-size:clamp(19px,2.1vw,25px);transition:transform .15s}
+.kt-lilac{--wash:#e6ddff;--edge:#b9a2f6}.kt-mint{--wash:#cef6e7;--edge:#84d5bc}.kt-peach{--wash:#ffe3d4;--edge:#f4b39b}.kt-lemon{--wash:#fff2ba;--edge:#f6cb65}.kt-rose{--wash:#ffdfed;--edge:#eda7c2}
+.kidtile div{height:clamp(86px,14vh,139px);aspect-ratio:1.55;max-width:96%;display:grid;place-items:center}
+.kidtile :is(img,svg){display:block;width:100%;height:100%;min-height:0;object-fit:cover;border-radius:18px}
+.kidtile div span{font-size:clamp(58px,9vh,95px);line-height:1}
+.kidtile strong{line-height:1.12}
+.kidlink{display:block;margin:16px auto}
+.kidmore{max-width:920px;margin:20px auto}
+.kidmore summary{margin-bottom:16px}
+.adultgrid button{box-shadow:0 3px #dce0f6}
+.junior .question-main .task-eyebrow,.junior .tts-note,.junior .art-badge{display:none}
+.junior .lesson-progress{margin-bottom:12px}
+.junior .number-key{min-height:48px}
+.junior :is(button,summary):focus-visible{outline:4px solid #245dd4;outline-offset:3px}
+@media(hover:hover){.kidtile:hover,.kidgo:hover{transform:translateY(-3px)}}
+.kidtile:active,.kidgo:active{transform:translateY(3px)}
+@media(max-width:700px){
+.kidbar nav{min-height:60px;padding:7px 10px;gap:7px}
+.kidbar nav button{padding:10px 12px;min-height:44px;font-size:15px}
+.kidbar nav .kidstart{font-size:18px}
+.kidbrand{font-size:0}.kidbrand i{font-size:21px}
+.junior .kidmain{padding:16px 12px 32px!important}
+.kidgrid,.adultgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 11px}
+.kidgrid:has(>:last-child:nth-child(3)) .kidtile:last-child{grid-column:1/-1}
+.kidtile{border-radius:20px;font-size:18px;padding:9px 3px;gap:7px}
+.kidtile div{height:clamp(62px,10vh,96px)}
+.kidtile div span{font-size:54px}
+.kidtile :is(img,svg){border-radius:12px}
+.kidgo{font-size:20px;padding:10px 14px;min-height:68px;gap:12px;margin-bottom:12px}
+.kidgo span{width:38px;line-height:38px}
+.kidgo small{font-size:14px}
+.kidmain>h1,.kidhome h1{margin-bottom:12px}
+.adultgrid button{font-size:15px;padding:10px}
+}
 }</style></head><body><div id="app"><div class="loading-screen"><div class="loader-fox">🌟</div><h1>Odkrywamy Magiczną Krainę…</h1></div></div><script>
 const __data = (() => {
 
@@ -1631,7 +1687,7 @@ function awards(){
 }
 function medals(compact=false){
  const list=awards(),total=list.filter(x=>x.count===x.max).length;
- return `<section class="prizes"><div class="prizehead"><h2>Moje medale · ${total}/${list.length}</h2>${compact?'<button data-act="route" data-route="fox">Zobacz wszystkie →</button>':'<button data-act="route" data-route="home">← Start</button>'}</div><div class="prizegrid">${list.sort((a,b)=>b.count/b.max-a.count/a.max).slice(0,compact?4:list.length).map(x=>`<article class="${x.count===x.max?'won':''}"><i>${x.mark}</i><strong>${x.name}</strong><small>${x.desc}</small><progress max="${x.max}" value="${x.count}"></progress><b>${x.count===x.max?'Zdobyty!':x.count+' / '+x.max}</b></article>`).join('')}</div></section>`;
+ return `<section class="prizes"><div class="prizehead"><h2>Moje medale · ${total}/${list.length}</h2>${compact?'<button data-act="route" data-route="fox">Zobacz wszystkie →</button>':grade()===0?'<button data-act="route" data-route="home">← Start</button>':''}</div><div class="prizegrid">${list.sort((a,b)=>b.count/b.max-a.count/a.max).slice(0,compact?4:list.length).map(x=>`<article class="${x.count===x.max?'won':''}"><i>${x.mark}</i><strong>${x.name}</strong><small>${x.desc}</small><progress max="${x.max}" value="${x.count}"></progress><b>${x.count===x.max?'Zdobyty!':x.count+' / '+x.max}</b></article>`).join('')}</div></section>`;
 }
 function coinBoard(q,s,locked){
  const n=s.stack||0;
@@ -1684,31 +1740,50 @@ const R92_ART={
  exam:'data:image/webp;base64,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',
  printer:'data:image/webp;base64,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'
 };
-function navigation(){
- const menu=[
-  {route:'home',label:'Start',icon:'🏠'},
-  {route:'library',label:'Moja nauka',icon:'🎓'},
-  {route:'games',label:'Gry i zabawy',icon:'🎮'},
-  {route:'exam',label:'Sprawdziany',icon:'📋'},
-  {route:'printer',label:'Drukarnia zadań',icon:'🖨️'},
-  {route:'fox',label:'Moje medale',icon:'🏅'},
-  {route:'parent',label:'Moje postępy',icon:'📊'}
- ];
- return `<nav class="r92-nav" aria-label="Menu ucznia">${menu.map(m=>`<button type="button" data-act="route" data-route="${m.route}" class="r92-nav-link ${route===m.route?'selected':''}"><span class="r92-nav-icon">${m.icon}</span><span>${m.label}</span></button>`).join('')}<button type="button" class="r92-nav-link" data-act="launch-game" data-game="order"><span class="r92-nav-icon">✍️</span><span>Fabryka zdań</span></button><button type="button" class="r92-nav-link" data-act="settings"><span class="r92-nav-icon">⚙️</span><span>Ustawienia</span></button></nav>`;
-}
 function appShell(){
  if(grade()===0)return preschoolShell();
- const mobile=[['home','Start','🏠'],['library','Nauka','📚'],['games','Gry','🎮'],['exam','Testy','📝'],['printer','Druk','🖨️'],['fox','Medale','🏅']];
- return `<div class="r92-shell"><aside class="r92-sidebar">
- <div class="r92-logo" aria-label="Magiczna Kraina Nauki"><span class="brandstar">✦</span><strong>Magiczna<br>Kraina Nauki</strong></div>
- ${navigation()}
- <div class="r92-sidebar-bottom" style="background-image:url('${R92_ART.forest}')"><div class="r92-forest-word">Każde odkrycie to nowa przygoda! ✨</div><button type="button" data-act="route" data-route="parent" class="r92-parent-btn">👨‍👩‍👧 Dla rodzica</button></div>
- </aside><main class="r92-main"><header class="r92-banner" style="background-image:url('${R92_ART.hero}')">
- <div class="r92-top-profile"><button type="button" data-act="ask-exit" aria-label="Zmień profil dziecka"><span>${esc(child.avatar||'🌟')}</span><span><b>${esc(child.name)}</b><small>Klasa ${grade()} · ⭐ ${stars()}</small></span><span>⌄</span></button></div>
- </header><div class="r92-content ${route==='home'?'r92-content-home':''}">${view()}</div>
- <footer class="r92-footer"><span>❤️ Uczymy się z radością — Magiczna Kraina Nauki 12.0</span><span>${esc(toastStatus())} · © Gracjan Podgórski</span></footer>
- </main><nav class="r92-mobile-nav" aria-label="Menu na telefonie">${mobile.map(([r,label,icon])=>`<button type="button" data-act="route" data-route="${r}" class="${route===r?'selected':''}"><span>${icon}</span>${label}</button>`).join('')}</nav>${modalMarkup()}</div>`;
+ const main=route==='home', adult=['tools','printer','parent'].includes(route);
+ return `<div class="junior"><header class="kidbar"><nav aria-label="Nawigacja">
+ ${main?'<span class="kidbrand"><i>✦</i> Magiczna Kraina Nauki</span>':'<button class="kidstart" data-act="route-home">🏠 Start</button>'}
+ ${main?'<button data-act="route" data-route="fox">🏅 Medale</button>':adult&&route!=='tools'?'<button data-act="route" data-route="tools">← Dla rodzica</button>':'<span class="kidname">'+esc(child.name)+'</span>'}
+ ${main?'<button class="kidparent" data-act="route" data-route="tools">Dla rodzica</button>':''}
+ </nav></header><main class="r92-content kidmain">${route==='tools'?toolsView():route==='quick'?quickView():view()}</main>${modalMarkup()}</div>`;
 }
+function toolsView(){
+ return `<h1>Dla rodzica</h1><p>${esc(child.name)} · Klasa ${grade()} · ${esc(toastStatus())}</p>
+ <div class="adultgrid">
+ <button data-act="route" data-route="parent">📊 Postępy dziecka</button>
+ <button data-act="exam-setup">📋 Ułóż test i zobacz wyniki</button>
+ <button data-act="route" data-route="printer">🖨️ Drukuj zadania</button>
+ <button data-act="settings">⚙️ Ułatwienia</button>
+ <button data-ww="motion">Animacje</button><button data-ww="sound">Dźwięk</button>
+ </div><div class="math-level-box"><h3>Poziom matematyki</h3><div class="stage-options">${[0,1,2].map(n=>`<button data-act="set-stage" data-stage="${n}" class="stage-option ${stage()===n?'selected':''}">${mathStageText(grade(),n)}</button>`).join('')}</div></div>
+ <button class="kidlink" data-act="ask-exit">Zmień profil</button>`;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 function accessShell() { if (route === 'admin') return adminView(); if (route === 'pin')
     return pinScreen(); if (route === 'create')
@@ -2514,51 +2589,86 @@ function dailyPlan() {
 }
 function nextIncomplete() { return dailyPlan().find(x => !isFinished(x.id)) || null; }
 const testArt=`<svg viewBox="0 0 200 126" aria-hidden="true" class="testart"><rect width="200" height="126" rx="18" fill="#7460e5"/><circle cx="97" cy="64" r="58" fill="#9682ff"/><g transform="rotate(-9 92 62)"><rect x="51" y="16" width="82" height="100" rx="10" fill="#312e82"/><rect x="57" y="22" width="70" height="88" rx="6" fill="#fff"/><rect x="74" y="12" width="36" height="15" rx="5" fill="#ffd354"/><path d="M88 46h26M88 69h26M88 92h15" stroke="#99a9d8" stroke-width="6" stroke-linecap="round"/><path d="M64 45l6 6 10-13M64 68l6 6 10-13M64 91l6 6 10-13" fill="none" stroke="#13b491" stroke-width="5" stroke-linejoin="round"/></g><g transform="rotate(32 146 65)"><rect x="138" y="20" width="16" height="75" rx="3" fill="#ffca34"/><path d="M138 95h16l-8 17Z" fill="#fff2bc"/><rect x="138" y="15" width="16" height="14" rx="4" fill="#ff8bbb"/></g><path fill="#fff2a1" d="M23 27l4 10 10 4-10 4-4 10-4-10-10-4 10-4zm148 44 4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/></svg>`;
+function tile(label,pic,action,attrs='',tone='sky'){
+ const art=pic==='exam'?testArt:R92_ART[pic]?'<img alt="" src="'+R92_ART[pic]+'">':'<span aria-hidden="true">'+pic+'</span>';
+ return `<button class="kidtile kt-${tone}" ${action?'data-act="'+action+'"':''} ${attrs}><div>${art}</div><strong>${esc(label)}</strong></button>`;
+}
+function kidGrid(cards){return '<div class="kidgrid">'+cards.join('')+'</div>'}
 function homeView(){
- const plan=dailyPlan(),done=plan.filter(x=>isFinished(x.id)).length,progress=p7();
- const practiced=Number(child.stats.practiced||0),tests=(child.stats.testHistory||[]).length;
- const finishedPuzzles=(progress.puzzleSessions||[]).length,finishedArt=(progress.coloringSessions||[]).length;
- const goal=Math.round(100*done/Math.max(1,plan.length));
- const subjects=[
-  {title:'Matematyka',art:'math',bg:'purple',act:'r92-subject',subject:'math',sub:'Liczby, zakupy i monety',cta:'Ćwicz'},
-  {title:'Język polski',art:'polish',bg:'orange',act:'r92-subject',subject:'polish',sub:'Czytanie i pisownia',cta:'Ćwicz'},
-  {title:'Angielski',art:'english',bg:'blue',act:'r92-subject',subject:'english',sub:'Słuchanie i słówka',cta:'Ćwicz'},
-  {title:'Przyroda',art:'nature',bg:'green',act:'r92-subject',subject:'nature',sub:'Odkrywaj świat',cta:'Ćwicz'},
-  {title:'Niemiecki',art:'history',bg:'brown',act:'r92-subject',subject:'german',sub:'Pierwsze słówka',cta:'Poznaj'},
-  {title:'Gry i zabawy',art:'experiment',bg:'aqua',route:'games',sub:'Wyzwania dla mózgu',cta:'Zagraj'},
-  {title:'Fabryka zdań',art:'projects',bg:'violet',act:'launch-game',game:'order',sub:'Układaj wyrazy',cta:'Ułóż'},
-  {title:'Szybki sprawdzian',art:'exam',bg:'indigo',route:'exam',sub:'Sprawdź swoje umiejętności',cta:'Sprawdź'}
- ];
- const tasks=[{name:'Rozwiązane zadania',amount:practiced,ico:'✅',label:'zadania'},{name:'Sprawdziany',amount:tests,ico:'📋',label:'testy'},{name:'Puzzle',amount:finishedPuzzles,ico:'🧩',label:'puzzle'},{name:'Kolorowanki',amount:finishedArt,ico:'🎨',label:'rysunki'}];
- const events=(progress.events||[]).slice(0,4),rec=(progress.records||[]).slice(0,3);
- const history=events.length?events.map(e=>`<div class="r92-activity"><span>🌟</span><div><b>${esc(e.label||e.title||e.name||e.type||'Nowa aktywność')}</b><small>${esc(String(e.time||e.date||'').slice(0,16).replace('T',' '))}</small></div></div>`).join(''):rec.length?rec.map(e=>`<div class="r92-activity"><span>✏️</span><div><b>${esc(e.lesson||e.subject||'Ćwiczenie')}</b><small>${e.ok?'Ukończono':'Do powtórzenia'}</small></div></div>`).join(''):'<p class="r92-empty">Tutaj pojawią się ukończone aktywności.</p>';
- return `<div class="r92-welcome"><div><h1>👋 Cześć, ${esc(child.name)}!</h1><p>Gotow${child.name?.toLowerCase().endsWith('a')?'a':'y'} na kolejne wyzwania w Magicznej Krainie Nauki?</p></div><span class="r92-grade-pill">🎓 Klasa ${grade()}</span></div>
- <div class="r92-dashboard-grid"><section class="r92-primary" aria-label="Wybierz przygodę"><div class="r92-subjects-grid">${subjects.map(x=>`<button type="button" class="r92-subject-card ${x.bg}" ${x.route?`data-act="route" data-route="${x.route}"`:`data-act="${x.act}" ${x.subject?`data-subject="${x.subject}"`:''} ${x.game?`data-game="${x.game}"`:''}`} aria-label="${esc(x.title)} — ${esc(x.sub)}"><strong>${x.title}</strong><div class="r92-subject-art">${x.art==='exam'?testArt:'<img src="'+R92_ART[x.art]+'" alt="" loading="lazy">'}</div><span class="r92-subject-cta">${x.cta} →</span></button>`).join('')}</div>
- <button type="button" data-act="route" data-route="printer" class="r92-print-banner"><img src="${R92_ART.printer}" alt="" loading="lazy"><span><strong>🖨️ Drukarnia zadań</strong><small>Twórz własne karty A4, także z działaniami typu 3 + □ = 6.</small></span><b>Przejdź do drukarni →</b></button>
- </section><aside class="r92-rail" aria-label="Postępy ucznia"><div class="r92-rail-card"><div class="r92-rail-title"><b>⭐ Twój postęp dzisiaj</b><button data-act="route" data-route="parent">Szczegóły →</button></div><div class="r92-progress-body"><div class="r92-donut" style="--pct:${goal}"><strong>${goal}%</strong></div><div><strong>${done} z ${plan.length} zadań dnia</strong><small>Każdy mały krok ma znaczenie!</small><div class="r92-progress-track"><i style="width:${goal}%"></i></div></div></div><div class="r92-stat-list">${tasks.map(x=>`<div><span>${x.ico} ${x.name}</span><b>${x.amount}</b></div>`).join('')}</div></div>
- <div class="r92-rail-card r92-rail-plan"><div class="r92-rail-title"><b>📅 Twój plan na dziś</b></div>${plan.map(x=>`<button type="button" data-act="start-lesson" data-id="${esc(x.id)}" class="r92-plan-link"><span>${isFinished(x.id)?'✅':x.emoji}</span><span><b>${esc(subjectInfo[x.subject].label)}</b><small>${esc(x.title)}</small></span><em>→</em></button>`).join('')}</div>
- <div class="r92-rail-card"><div class="r92-rail-title"><b>🕒 Ostatnia aktywność</b><button data-act="route" data-route="parent">Wszystkie →</button></div>${history}</div></aside></div>
- ${medals(true)}`;
+ const active=p7().active?.id, pending=active?findLesson(active):null;
+ const next=pending||nextIncomplete(),draft=examDraftValid(p7().examDraft);
+ const lead=draft?'Dokończ test':pending?'Dokończ lekcję':next?'Zacznij lekcję':'Zagrajmy';
+ const detail=draft?examSubjectsLabel(p7().examDraft.config.subjects):next?next.title:'Wybierz grę';
+ return `<div class="kidhome"><h1>Cześć, ${esc(child.name)}!</h1>
+ <button class="kidgo" data-act="${draft?'exam-resume':pending?'resume-kid':next?'daily-start':'route'}" data-route="games"><span>▶</span><strong>${lead}<small>${esc(detail)}</small></strong><b>→</b></button>
+ ${kidGrid([
+ tile('Matematyka','math','kid-sub','data-subject="math"','lilac'),
+ tile('Polski','polish','kid-sub','data-subject="polish"','peach'),
+ tile('Języki','english','kid-sub','data-subject="languages"'),
+ tile('Przyroda','nature','start-extra','data-subject="nature"','mint'),
+ tile('Gry','🎮','route','data-route="games"','lemon'),
+ tile('Testy','exam','route','data-route="quick"','rose')])}
+ <button class="kidlink" data-act="ask-exit">Zmień profil</button></div>`;
+}
+function quickView(){
+ if(examDraftValid(p7().examDraft))return '<h1>Twój test</h1><button class="kidgo" data-act="exam-resume">▶ Dokończ test</button>';
+ return '<h1>Wybierz test</h1><p>Każdy test ma 5 pytań.</p>'+kidGrid(['math','polish','english','nature','german'].map((s,i)=>tile(subjectInfo[s].label,s==='german'?'history':s,'quick-test','data-subject="'+s+'"',['lilac','peach','sky','mint','lemon'][i])));
+}
+function libraryView(){
+ const s=selectedSubject;
+ if(s==='math')return '<h1>Matematyka</h1>'+kidGrid([tile('Liczenie','math','start-math','','lilac'),tile('Zadania tekstowe','🛍️','shop','','peach'),tile('Monety i grosze','🪙','coins','','lemon')]);
+ if(s==='languages')return '<h1>Wybierz język</h1>'+kidGrid([tile('Angielski','english','kid-sub','data-subject="english"'),tile('Niemiecki','history','start-extra','data-subject="german"','lemon')]);
+ if(s!=='polish'&&s!=='english')return homeView();
+ const pl=s==='polish',stories=pl?polishStories:englishStories.filter(st=>grade()>=2||st.grade===1);
+ const first=stories.find(x=>!isFinished(x.id))||stories[0];
+ return `<h1>${pl?'Polski':'Angielski'}</h1>
+ ${kidGrid([tile(pl?'Czytanie':'Słuchanie',pl?'📖':'🎧','start-lesson','data-id="'+esc(first.id)+'"','sky'),pl?tile('Pisownia','✏️','start-extra','data-subject="polish"','peach'):tile('Memory','🧩','launch-game','data-game="memory"','mint'),pl?tile('Układanie zdań','📝','launch-game','data-game="order"','lemon'):''].filter(Boolean))}
+ <details class="kidmore"><summary>Wybierz inną historię</summary><div class="shelf-grid">${stories.map(st=>shelfCard(st.id,st.title,st.emoji,pl?st.subtitle:st.unit,s,st.scene)).join('')}</div></details>`;
 }
 
-function libraryView() { return `<div class="page-title"><span class="eyebrow">BIBLIOTEKA ODKRYWCY</span><h1>Co chcesz dziś poznać?</h1><p>Wybierz przedmiot. Każda przygoda zaczyna się od historii, przykładu lub ciekawego pytania.</p></div><div class="subject-grid">${['polish', 'english', 'math', 'nature', 'german'].map(s => { const v = subjectInfo[s]; return `<button type="button" class="subject-card ink-${v.ink}" data-act="subject" data-subject="${s}"><span class="subject-glyph">${v.emoji}</span><span class="subject-content"><strong>${v.label}</strong><small>${v.desc}</small></span><span class="subject-arrow">→</span></button>`; }).join('')}</div>${subjectShelf()}`; }
-function subjectShelf() {
-    const s = selectedSubject, g = grade(), tag = subjectInfo[s], std = '<span class="source-tag">Zgodne z obszarami nauki · zadania autorskie</span>';
-    let cards = '';
-    if (s === 'polish') {
-        cards = polishStories.map(st => shelfCard(st.id, st.title, st.emoji, st.subtitle, 'polish', st.scene)).join('') + `<button class="shelf-card bonus" data-act="start-extra" data-subject="polish"><span class="shelf-emoji">✍️</span><strong>Fabryka zdań</strong><small>Ortografia i język polski</small><span>Rozpocznij →</span></button>`;
-    }
-    else if (s === 'english') {
-        cards = englishStories.filter(st => g >= 2 || st.grade === 1).map(st => shelfCard(st.id, st.title, st.emoji, st.unit, 'english', st.scene)).join('');
-    }
-    else if (s === 'math') {
-        cards = `<button class="shelf-card shopcard" data-act="shop"><span class="shelf-emoji">🛍️</span><strong>Zadania tekstowe</strong><small>Zakupy, ceny i wydawanie reszty</small><span>Zacznij →</span></button><button class="shelf-card shopcard" data-act="coins"><span class="shelf-emoji">🪙</span><strong>Monety i grosze</strong><small>Ułóż kwotę z monet</small><span>Zacznij →</span></button><div class="math-level-box"><h3>📏 Wybierz etap nauki</h3><p>Etap dotyczy ćwiczeń rachunkowych poniżej.</p><div class="stage-options">${[0, 1, 2].map(st => `<button data-act="set-stage" data-stage="${st}" class="stage-option ${stage() === st ? 'selected' : ''}">${mathStageText(g, st)}</button>`).join('')}</div></div><button class="shelf-card prominent" data-act="start-math"><span class="shelf-emoji">🧮</span><strong>Liczymy na przykładach</strong><small>Sześć zadań z ilustracjami i podpowiedziami</small><span>Zacznij →</span></button>`;
-    }
-    else {
-        cards = `<button class="shelf-card prominent" data-act="start-extra" data-subject="${s}"><span class="shelf-emoji">${tag.emoji}</span><strong>${s === 'nature' ? 'Tajemnice przyrody' : 'Pierwsze słowa po niemiecku'}</strong><small>Krótka seria pytań z podpowiedziami</small><span>Odkrywaj →</span></button>`;
-    }
-    return `<section class="shelf-section"><div class="shelf-header"><div><span class="eyebrow">WYBRANY PRZEDMIOT</span><h2>${tag.emoji} ${tag.label}</h2></div>${std}</div><div class="shelf-grid">${cards}</div></section>`;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function shelfCard(id, title, emoji, subtitle, sub, scene) { return `<button type="button" class="shelf-card" data-act="start-lesson" data-id="${esc(id)}"><div class="shelf-thumb">${storyArt(scene, emoji)}</div><strong>${esc(title)}</strong><small>${esc(subtitle)}</small><span>${isFinished(id) ? '✓ Ukończono · Zagraj ponownie' : 'Odkrywaj →'}</span></button>`; }
 function mathVisual(q) {
  if(q.items)return '<div class="goods">'+q.items.map(([icon,n,u])=>'<span><em>'+icon+'</em>'+n+' '+(u||'zł')+'</span>').join('')+'</div>';
@@ -2588,7 +2698,7 @@ function lessonView() {
     const s = lesson, l = s.lesson, i = s.idx, questions = l.questions, subject = subjectInfo[l.subject];
     const prog = i < 0 ? 0 : s.done ? 100 : Math.round(i / questions.length * 100);
     const bodyArea = i < 0 ? `<div class="story-stage"><div class="story-copy"><div class="intro-eyebrow">${l.subject === 'english' ? '🎧 NAJPIERW POSŁUCHAJ' : '📖 POZNAJ HISTORIĘ'}</div><h2>${esc(l.title)}</h2><p>${l.subject === 'english' ? 'Posłuchaj historyjki po angielsku. Możesz odtworzyć ją kilka razy i zwolnić tempo.' : 'Przeczytaj historię. Jeśli wolisz, możesz jej posłuchać.'}</p><div class="listen-actions"><button class="btn btn-primary btn-large" data-act="speak" data-text="body" data-slow="false">🔊 ${l.subject === 'english' ? 'Odtwórz po angielsku' : 'Posłuchaj historii'}</button><button class="btn btn-soft" data-act="speak" data-text="body" data-slow="true">🐢 Wolniej</button></div><span class="tts-note">Głos pochodzi z funkcji odczytu na urządzeniu. Dostępność i jakość zależą od przeglądarki.</span>${l.subject === 'english' ? `<div class="reveal-actions"><button data-act="transcript">${s.showText ? '🙈 Ukryj tekst' : '👀 Pokaż tekst po angielsku'}</button><button data-act="translation">${s.showTranslation ? '🙈 Ukryj tłumaczenie' : '🇵🇱 Pomoc po polsku'}</button></div>${s.showText ? `<div class="story-transcript">${esc(l.body)}</div>` : ''}${s.showTranslation ? `<div class="story-translation">${esc(l.translation || '')}</div>` : ''}` : `<div class="story-transcript polish-text">${esc(l.body || '')}</div>`}${l.vocab?.length ? `<div class="word-explorer"><strong>🪄 Magiczne słówka</strong><div class="word-chips">${l.vocab.map((v, index) => `<button data-act="speak-vocab" data-index="${index}" title="Posłuchaj wymowy"><b>${esc(v.en)}</b><small>${esc(v.pl)}</small><span>🔊</span></button>`).join('')}</div></div>` : ''}</div><div class="story-side">${storyArt(l.scene || 'school', l.emoji)}<span class="art-badge">Poznaj • Posłuchaj • Odkryj</span></div></div><div class="lesson-next">${btn('begin-questions', 'Rozumiem, przejdź do pytań →', 'primary large')}</div>` : s.done ? finishLessonView(s) : questionView(s);
-    return `<div class="lesson-page"><div class="lesson-top"><button data-act="lesson-back" class="back-pill">← Wyjdź z lekcji</button><div class="lesson-progress-center"><span class="lesson-subject">${subject.emoji} ${subject.label}</span><strong>${esc(l.title)}</strong></div><div class="question-counter">${i < 0 ? 'Słucham i czytam' : s.done ? 'Zrobione!' : `Pytanie ${i + 1} z ${questions.length}`}</div></div><div class="lesson-progress"><div style="width:${prog}%"></div></div>${bodyArea}</div>`;
+    return `<div class="lesson-page"><div class="lesson-top"><button data-act="lesson-back" class="back-pill">← Wróć</button><div class="lesson-progress-center"><span class="lesson-subject">${subject.emoji} ${subject.label}</span><strong>${esc(l.title)}</strong></div><div class="question-counter">${i < 0 ? 'Słucham i czytam' : s.done ? 'Zrobione!' : `Pytanie ${i + 1} z ${questions.length}`}</div></div><div class="lesson-progress"><div style="width:${prog}%"></div></div>${bodyArea}</div>`;
 }
 function questionView(s) {
     const l = s.lesson, q = l.questions[s.idx], locked = s.feedback === 'correct' || s.feedback === 'reveal';
@@ -2596,10 +2706,14 @@ function questionView(s) {
     const answers = q.unit ? coinBoard(q,s,locked) : q.type === 'choice' ? `<div class="choices">${q.options.map((opt, idx) => `<button type="button" class="choice ${s.chosen === String(idx) ? 'chosen' : ''} ${locked && idx === q.answer ? 'right-choice' : ''}" data-act="answer-choice" data-value="${idx}" ${locked ? 'disabled' : ''}><span class="choice-letter">${['A', 'B', 'C', 'D'][idx] || idx + 1}</span><strong>${esc(opt)}</strong><span class="choice-arrow">${locked && idx === q.answer ? '✓' : '→'}</span></button>`).join('')}</div>` : `<div class="answer-number"><div class="number-display" aria-live="polite"><span>${esc(s.number) || '?'}</span></div><div class="number-pad">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', '✓'].map(n => `<button type="button" data-act="number-key" data-key="${n}" class="number-key ${n === '✓' ? 'key-ok' : ''}" ${locked ? 'disabled' : ''} aria-label="${n === '⌫' ? 'Usuń cyfrę' : n === '✓' ? 'Sprawdź odpowiedź' : n}">${n}</button>`).join('')}</div></div>`;
     return `<div class="question-layout"><div class="question-main panel"><div class="task-eyebrow">ZADANIE ${s.idx + 1} / ${s.lesson.questions.length} · ${l.subject === 'math' ? 'ZROZUM I POLICZ' : l.subject === 'english' ? 'LISTEN AND CHOOSE' : 'PRZECZYTAJ I WYBIERZ'}</div><h2>${esc(q.prompt)}</h2>${q.type === 'number' ? mathVisual(q) : ''}${l.subject === 'english' && l.body ? `<button class="inline-audio" data-act="speak" data-text="body" data-slow="true">🔊 Posłuchaj historii jeszcze raz</button>` : ''}${answers}${feedback}<div class="question-bottom">${locked ? btn('next-question', s.idx + 1 >= s.lesson.questions.length ? 'Zakończ lekcję 🌟' : 'Dalej →', 'primary large') : s.feedback === 'retry' ? '<span class="tiny-hint">Spróbuj jeszcze raz.</span>' : `<button class="help-link" data-act="hint">💡 Potrzebuję wskazówki</button>`}</div></div></div>`;
 }
-function finishLessonView(s) { const id = s.lesson.id, finished = isFinished(id); return `<div class="complete-card"><div class="celebrate-stars">✦ ⭐ ✦</div><span class="eyebrow">WYPRAWA UKOŃCZONA</span><h1>To było piękne odkrycie!</h1><p>Właśnie ćwiczył${child.name.endsWith('a') ? 'aś' : 'eś'} ${esc(subjectInfo[s.lesson.subject].label.toLowerCase())}. Każde kolejne podejście pomaga utrwalać wiedzę.</p>${medals(true)}${s.lesson.subject === 'polish' ? `<div class="creative-prompt"><strong>✍️ Moje jedno zdanie</strong><p>Spróbuj napisać, czego nauczył${child.name.endsWith('a') ? 'aś' : 'eś'} się z tej historii. Nikt nie będzie wystawiał oceny.</p><textarea id="writing-text" rows="2" maxlength="250" placeholder="Moim zdaniem ta historia pokazuje, że…"></textarea><button type="button" class="btn btn-outline" data-act="save-writing">Zapisz moje zdanie</button></div>` : ''}<div class="complete-actions">${btn('daily-start', 'Kolejna przygoda →', 'primary large')}${btn('route-library', 'Wybierz inny temat', 'soft')}</div></div>`; }
+function finishLessonView(s) { const id = s.lesson.id, finished = isFinished(id); return `<div class="complete-card"><div class="celebrate-stars">✦ ⭐ ✦</div><span class="eyebrow">WYPRAWA UKOŃCZONA</span><h1>To było piękne odkrycie!</h1><p>Właśnie ćwiczył${child.name.endsWith('a') ? 'aś' : 'eś'} ${esc(subjectInfo[s.lesson.subject].label.toLowerCase())}. Każde kolejne podejście pomaga utrwalać wiedzę.</p>${s.lesson.subject === 'polish' ? `<div class="creative-prompt"><strong>✍️ Moje jedno zdanie</strong><p>Spróbuj napisać, czego nauczył${child.name.endsWith('a') ? 'aś' : 'eś'} się z tej historii. Nikt nie będzie wystawiał oceny.</p><textarea id="writing-text" rows="2" maxlength="250" placeholder="Moim zdaniem ta historia pokazuje, że…"></textarea><button type="button" class="btn btn-outline" data-act="save-writing">Zapisz moje zdanie</button></div>` : ''}<div class="complete-actions">${btn('daily-start', 'Kolejna przygoda →', 'primary large')}${btn('route-home', '🏠 Start', 'soft')}</div></div>`; }
 function makeReviewLesson() { const wrong = p7().records.filter(x => !x.ok).slice(0, 6); if (!wrong.length)
     return null; const qs = wrong.map((x, i) => x.kind === 'choice' && x.options && Number.isInteger(x.correctIndex) ? { id: 'rv-' + todaySeed() + '-' + i, type: 'choice', prompt: x.prompt, options: x.options, answer: Number(x.correctIndex), hint: 'Wróć myślą do wskazówki. Sprawdź, co oznaczają poszczególne odpowiedzi.', explanation: `Poprawnie: ${x.expected}.`, skill: x.skill } : { id: 'rv-' + todaySeed() + '-' + i, type: 'number', prompt: x.prompt, answer: Number(x.expected), hint: 'Rozbij działanie na mniejsze kroki.', explanation: `Wynik to ${x.expected}.`, skill: x.skill }); return { id: 'review-' + todaySeed(), subject: 'math', title: 'Powtórka supermocy', subtitle: 'Wracamy do trudniejszych pytań', emoji: '🧠', grade: grade(), questions: qs }; }
-function gamesView() { return `<div class="page-title games-title"><span class="eyebrow">WIEDZA PRZEZ ZABAWĘ</span><h1>🎮 Kraina małych wyzwań</h1><p>Trzy gry bez presji czasu — słówka, układanie zdań i matematyczna przygoda.</p></div><div class="games-grid"><button class="game-tile game-blue" data-act="launch-game" data-game="memory"><div class="game-illustration"><span>🔊</span><span>🍎</span><span>🎧</span></div><span class="game-tag">ANGIELSKI</span><h2>Memory słówek</h2><p>Połącz słówko po angielsku z polskim znaczeniem. Możesz odsłuchać wymowę!</p><span class="game-cta">Zagraj →</span></button><button class="game-tile game-pink" data-act="launch-game" data-game="order"><div class="game-illustration"><span>✏️</span><span>📄</span><span>✨</span></div><span class="game-tag">JĘZYK POLSKI</span><h2>Fabryka zdań</h2><p>Dotykaj wyrazów we właściwej kolejności, aż powstanie pełne zdanie.</p><span class="game-cta">Zagraj →</span></button><button class="game-tile game-yellow" data-act="launch-game" data-game="numbers"><div class="game-illustration"><span>🧮</span><span>🚀</span><span>⭐</span></div><span class="game-tag">MATEMATYKA</span><h2>Skoki po liczbach</h2><p>Rozwiązuj działania, zbieraj punkty i przeskakuj na kolejne wyspy.</p><span class="game-cta">Zagraj →</span></button></div><div class="games-footer-note">Graj we własnym tempie.</div>`; }
+function gamesView(){return '<h1>Wybierz grę</h1>'+kidGrid([
+ tile('Memory','🧩','launch-game','data-game="memory"','mint'),
+ tile('Układanie zdań','📝','launch-game','data-game="order"','peach'),
+ tile('Skoki po liczbach','🚀','launch-game','data-game="numbers"','sky'),
+ tile('Gwiazdki i muzyka','🎵','','data-ww="games"','lilac')])}
 function shuffled(xs) { const a = xs.slice(); for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [a[i], a[j]] = [a[j], a[i]];
@@ -2976,7 +3090,7 @@ function examResult() {
     const e = exam, n = e.items.length, correct = e.items.map((it, i) => correctAnswer(it, e.answers[i])), count = correct.filter(Boolean).length, pct = Math.round(count / n * 100), mark = pct === 100 ? 6 : pct >= 90 ? 5 : pct >= 75 ? 4 : pct >= 60 ? 3 : pct >= 40 ? 2 : 1;
     const perSubject = ALL_SUBJECTS.map(s => { const idx = e.items.map((it, i) => it.subject === s ? i : -1).filter(i => i >= 0); return { s, n: idx.length, ok: idx.filter(i => correct[i]).length }; }).filter(x => x.n);
     const errors = correct.filter(v => !v).length;
-    return `<div class="exam-finish-page"><div class="panel exam-results"><div class="result-hero"><span>🏅</span><h1>Sprawdzian zakończony!</h1><p>${esc(examSubjectsLabel(e.config.subjects))} · ${count} z ${n} poprawnych odpowiedzi</p><div class="exam-score-grid"><div><strong>${pct}%</strong><small>Poprawne odpowiedzi</small></div><div><strong>${mark}</strong><small>Ocena szkolna</small></div><div><strong>${errors}</strong><small>Do przećwiczenia</small></div></div><p class="mini-muted">Ocena według stałej skali aplikacji. Nauczyciel może stosować inną skalę.</p></div><div class="exam-report-areas"><div class="exam-report-block"><h2>📚 Wyniki z przedmiotów</h2>${perSubject.map(({ s, n, ok }) => `<div class="exam-report-subject"><span>${subjectInfo[s].emoji} ${esc(subjectInfo[s].label)}</span><div class="bar-track"><i style="width:${100 * ok / n}%"></i></div><strong>${ok}/${n}</strong></div>`).join('')}</div><div class="exam-report-block"><h2>🌟 Co teraz?</h2><p>${errors ? 'Sprawdź pomyłki — każde zadanie ma poprawną odpowiedź i wyjaśnienie.' : 'Wszystkie odpowiedzi poprawne! Spróbuj nowego zestawu lub trudniejszego tematu.'}</p><div class="exam-report-actions">${errors ? btn('exam-review-wrong', 'Ćwicz błędne odpowiedzi', 'primary') : ''}${btn('exam-new', 'Ułóż kolejny sprawdzian', 'soft')}${btn('route-home', 'Wróć na start', 'outline')}</div></div></div><div class="exam-review-list"><h2>📝 Omówienie wszystkich pytań</h2>${e.items.map((it, i) => `<div class="exam-review-row ${correct[i] ? 'correct' : 'incorrect'}"><span class="exam-review-symbol">${correct[i] ? '✓' : '💡'}</span><div><small>${it.subject === 'math' ? '🔢' : subjectInfo[it.subject].emoji} ${esc(subjectInfo[it.subject].label)} · ${esc(it.topicName)}</small><strong>${i + 1}. ${esc(it.question.prompt)}</strong><span>Twoja odpowiedź: ${esc(answerLabel(it, e.answers[i]))}</span><span>Poprawna odpowiedź: <b>${esc(expectedLabel(it))}</b></span>${!correct[i] ? `<p>${esc(it.question.explanation)}</p>` : ''}</div></div>`).join('')}</div></div></div>`;
+    return `<div class="exam-finish-page"><div class="panel exam-results"><div class="result-hero"><span>🏅</span><h1>Sprawdzian zakończony!</h1><p>${esc(examSubjectsLabel(e.config.subjects))} · ${count} z ${n} poprawnych odpowiedzi</p><div class="exam-score-grid"><div><strong>${pct}%</strong><small>Poprawne odpowiedzi</small></div><div><strong>${mark}</strong><small>Ocena szkolna</small></div><div><strong>${errors}</strong><small>Do przećwiczenia</small></div></div><p class="mini-muted">Ocena według stałej skali aplikacji. Nauczyciel może stosować inną skalę.</p></div><div class="exam-report-areas"><div class="exam-report-block"><h2>📚 Wyniki z przedmiotów</h2>${perSubject.map(({ s, n, ok }) => `<div class="exam-report-subject"><span>${subjectInfo[s].emoji} ${esc(subjectInfo[s].label)}</span><div class="bar-track"><i style="width:${100 * ok / n}%"></i></div><strong>${ok}/${n}</strong></div>`).join('')}</div><div class="exam-report-block"><h2>🌟 Co teraz?</h2><p>${errors ? 'Sprawdź pomyłki — każde zadanie ma poprawną odpowiedź i wyjaśnienie.' : 'Wszystkie odpowiedzi poprawne! Spróbuj nowego zestawu lub trudniejszego tematu.'}</p><div class="exam-report-actions">${errors ? btn('exam-review-wrong', 'Ćwicz błędne odpowiedzi', 'primary') : ''}${btn('exam-new', 'Kolejny test', 'soft')}${btn('route-home', 'Wróć na start', 'outline')}</div></div></div><div class="exam-review-list"><h2>📝 Omówienie wszystkich pytań</h2>${e.items.map((it, i) => `<div class="exam-review-row ${correct[i] ? 'correct' : 'incorrect'}"><span class="exam-review-symbol">${correct[i] ? '✓' : '💡'}</span><div><small>${it.subject === 'math' ? '🔢' : subjectInfo[it.subject].emoji} ${esc(subjectInfo[it.subject].label)} · ${esc(it.topicName)}</small><strong>${i + 1}. ${esc(it.question.prompt)}</strong><span>Twoja odpowiedź: ${esc(answerLabel(it, e.answers[i]))}</span><span>Poprawna odpowiedź: <b>${esc(expectedLabel(it))}</b></span>${!correct[i] ? `<p>${esc(it.question.explanation)}</p>` : ''}</div></div>`).join('')}</div></div></div>`;
 }
 function examHistoryReview() {
     const history = (child.stats.testHistory || []);
@@ -3230,7 +3344,7 @@ async function enter(childData, authToken) {
     saver = new CloudSaver(child, authToken, s => { saveStatus = s; const footer = $('.footer'); if (footer)
         footer.firstChild.textContent = 'Magiczna Kraina Nauki 9.3 · Autorskie zadania · ' + s + ' '; });
     progressOf(child);
-    exam = null;
+    lesson = null; exam = null; selectedSubject='polish';
     examReviewId = '';
     preschoolGame = null; childUsage = null;
     adminToken = getAdminToken();
@@ -3294,7 +3408,15 @@ catch (e) {
 } render(); }
 async function handleAction(btnEl) {
     if(c93Handle(btnEl)) return;
-    if(btnEl.dataset.act==='r92-subject'){selectedSubject=btnEl.dataset.subject||'polish';go('library');requestAnimationFrame(()=>$('.shelf-section')?.scrollIntoView());return;}
+    const action=btnEl.dataset.act;
+    if(action==='kid-sub'){selectedSubject=btnEl.dataset.subject;go('library');return}
+    if(action==='resume-kid'){const id=p7().active?.id;if(id&&lesson?.lesson.id===id&&!lesson.done)go('lesson');else if(id)startLessonId(id,true);else go('home');return}
+    if(action==='exam-setup'){openExamSetup();return}
+    if(action==='quick-test'){
+      const old=examConfig;
+      try{examConfig={count:5,subjects:[btnEl.dataset.subject],topics:{},level:'current'};startExam()}finally{examConfig=old}
+      return
+    }
 
     const a = btnEl.dataset.act || '', id = btnEl.dataset.id || '', v = btnEl.dataset.value || '', key = btnEl.dataset.key || '';
     if(a==='retry-list'){btnEl.disabled=true;await fetchRoster();return}
@@ -3402,7 +3524,7 @@ async function handleAction(btnEl) {
         if (next)
             startLesson(next, true);
         else
-            go('library');
+            go('home');
         return;
     }
     if (a === 'start-lesson') {
@@ -3434,7 +3556,7 @@ async function handleAction(btnEl) {
         return;
     }
     if (a === 'lesson-back') {
-        go(lesson?.fromDaily ? 'home' : 'library');
+        if(lesson?.lesson.subject==='math'){selectedSubject='math';go('library')}else go('home');
         return;
     }
     if (a === 'begin-questions') {
@@ -3763,7 +3885,7 @@ async function handleAction(btnEl) {
         return;
     }
     if (a === 'exam-new') {
-        openExamSetup();
+        exam=null;go('quick');
         return;
     }
     if (a === 'exam-open-history') {
@@ -3784,7 +3906,7 @@ async function handleAction(btnEl) {
     }
     if (a === 'exam-exit') {
         saveExamDraft();
-        openExamSetup();
+        exam=null;go('home');
         message('Sprawdzian zapisany. Możesz wrócić do niego później.');
         return;
     }
@@ -3963,7 +4085,7 @@ void boot();
     rocket:'<svg viewBox="0 0 116 156" aria-hidden="true"><path d="M57 9C31 33 23 83 30 116l55 0C92 83 83 33 57 9Z" fill="#fff" stroke="#5279b1" stroke-width="4"/><path d="M57 9C47 19 39 34 35 45h44C75 34 67 19 57 9Z" fill="#ff7caa"/><circle cx="57" cy="70" r="17" fill="#93defe" stroke="#5279b1" stroke-width="5"/><path d="M30 90 8 121l28-6M84 90l23 31-29-6" fill="#fd9c75" stroke="#5279b1" stroke-width="4"/><path d="m43 119 14 31 16-31" fill="#ffdf68"/><path d="m48 118 9 23 10-23" fill="#ff9f56"/></svg>'
   };
   const modeFor = root => root?.classList.contains('presc-shell') ? 'preschool'
-    : root?.classList.contains('r92-shell') ? 'school'
+    : root?.classList.contains('junior') ? 'school'
     : root?.classList.contains('nova-access') ? 'access' : 'other';
   const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   function sound(freq=523, length=.12, shape='sine', volume=.048) {
@@ -4013,31 +4135,31 @@ void boot();
       (showLearn?'<button class="ww-action ww-action-sub" type="button" data-act="route" data-route="library">📚 Odkrywaj</button>':'')+
       '</div>';
   }
-  function insertBanner() {
-    const banner=state.root.querySelector('.r92-banner');
-    if (!banner) return;
-    banner.classList.add('ww-banner');
-    const nav=state.root.querySelector('.r92-nav');
-    if(nav)nav.insertAdjacentHTML('afterbegin','<div class="ww-nav-label">MAPA PRZYGÓD <span>✦</span></div>');
-    if(!state.root.querySelector('.r92-welcome')){
-      banner.classList.add('ww-banner--compact');
-      banner.insertAdjacentHTML('afterbegin',stage('space')+
-        '<div class="ww-compact-header">✦ <strong>Akademia odkrywców</strong><small>Ucz się w swoim tempie</small></div>'+controls);
-      return;
-    }
-    banner.insertAdjacentHTML('afterbegin',stage('space')+
-      '<div class="ww-hero-copy"><span class="ww-eyebrow">AKADEMIA ODKRYWCÓW</span>'+
-      '<h2>Co dziś odkryjesz?</h2>'+
-      missionButtons(true)+'</div>'+controls);
 
 
 
 
 
 
-    const cards=state.root.querySelectorAll('.r92-subject-card');
-    cards.forEach((card,i)=>{ card.style.setProperty('--ww-i',i); card.classList.add('ww-adventure-card'); });
-  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   function insertPreschool() {
     const hero=state.root.querySelector('.presc-adventure-hero');
     if(hero){
@@ -4105,12 +4227,12 @@ void boot();
     state.root=root;state.mode=modeFor(root);state.lastRootTime=Date.now();
     document.body.dataset.wwWorld=state.mode;
     if(state.intersection){state.intersection.disconnect();state.intersection=null;}
-    if(state.mode==='school')insertBanner();
+
     if(state.mode==='preschool')insertPreschool();
     if(state.mode==='access')insertAccess();
 
     syncOptions();
-    if(allowed() && root.animate){
+    if(state.mode!=='school' && allowed() && root.animate){
       root.animate([{opacity:.55,transform:'translateY(14px) scale(.993)'},{opacity:1,transform:'translateY(0) scale(1)'}],
         {duration:420,easing:'cubic-bezier(.16,1,.3,1)'});
     }
